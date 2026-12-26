@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>mObywatel – Zeskanuj kod QR</title>
+    <script src="assets/auth.js"></script>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="stylesheet" href="assetsdiff/main.css">
+    <link rel="stylesheet" href="./scanqr_files/scan.css?v=1.1">
+    <link rel="icon" type="image/x-icon" href="assets/img/U7TRg0V.png">
+    <link rel="apple-touch-icon" href="assets/img/U7TRg0V.png">
+    <link rel="shortcut icon" href="assets/img/U7TRg0V.png">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <script src="./scanqr_files/html5-qrcode.js"></script>
+</head>
+<body>
+    <div class="top_grid_fixed">
+        <div class="action_grid_fixed" role="button" tabindex="0" onclick="sendTo('qr')">
+            <img src="./scanqr_files/back_blue.png" class="back_img" alt="">
+            <p class="back_text">Kod QR</p>
+        </div>
+        <p class="title_text_fixed">Zeskanuj kod QR</p>
+        <img src="./scanqr_files/help.png" class="help_img" alt="Pomoc" role="button" tabindex="0"
+             data-demo="Pomoc jest niedostępna.">
+    </div>
+
+    <div class="container">
+        <p class="description">Umieść kod QR w ramce, aby go zeskanować.</p>
+
+        <div class="scan-frame">
+            <div class="warning-box">
+                <div class="warning-content">
+                    <span class="warning-icon">!</span>
+                    <p class="warning-text">Upewnij się, że kod QR pochodzi z wiarygodnego źródła.</p>
+                    <span class="warning-close" role="button" tabindex="0" aria-label="Zamknij ostrzeżenie">×</span>
+                </div>
+            </div>
+            <div id="reader"></div>
+            <div class="camera-notice" id="cameraNotice" hidden></div>
+            <div class="frame-border">
+                <div class="corner top-left"></div>
+                <div class="corner top-right"></div>
+                <div class="corner bottom-left"></div>
+                <div class="corner bottom-right"></div>
+            </div>
+        </div>
+
+        <button type="button" class="manual-input">Wpisz kod</button>
+    </div>
+
+    <div class="error" id="resultOverlay" aria-hidden="true">
+        <div class="opacity" id="resultBackdrop"></div>
+        <div class="error_box" id="resultBox" style="display: none;"></div>
+    </div>
+
+    <div class="bottom_bar">
+        <div class="bottom_bar_grid">
+            <div class="bottom_element_grid" send="home">
+                <div class="bottom_element_image home"></div>
+                <p class="bottom_element_text">Dokumenty</p>
+            </div>
+            <div class="bottom_element_grid" send="services">
+                <div class="bottom_element_image services"></div>
+                <p class="bottom_element_text">Usługi</p>
+            </div>
+            <div class="bottom_element_grid" send="qr">
+                <div class="bottom_element_image qr_open qr"></div>
+                <p class="bottom_element_text open">Kod QR</p>
+            </div>
+            <div class="bottom_element_grid" send="more">
+                <div class="bottom_element_image more"></div>
+                <p class="bottom_element_text">Więcej</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="code-input-container">
+        <div class="code-input-overlay" id="codeInputOverlay"></div>
+        <div class="code-input-box">
+            <div class="code-input-header">
+                <span class="code-input-title">Kod</span>
+                <span class="code-input-close" id="codeInputClose" role="button" tabindex="0">Zamknij</span>
+            </div>
+            <p class="code-input-subtitle">Wpisz lub wklej kod.</p>
+            <div class="code-input-field-container">
+                <input type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code"
+                       class="code-input-field" placeholder=" " maxlength="6" aria-label="Sześciocyfrowy kod">
+            </div>
+            <button type="button" class="code-input-submit" id="codeInputSubmit" disabled>Dalej</button>
+        </div>
+    </div>
+
+    <script src="assets/bar.js?v=1.1"></script>
+    <script>
+        // Skaner QR w trybie demo – bez żadnych wywołań serwera.
+        // Kamera (jeśli dostępna) odczytuje kod QR; można też wpisać 6 cyfr ręcznie.
+        (function () {
+            'use strict';
+
+            var scanner = null;
+            var scanning = false;
+            var resultOpen = false;
+
+            var readerEl = document.getElementById('reader');
+            var noticeEl = document.getElementById('cameraNotice');
+            var overlay = document.getElementById('resultOverlay');
+            var resultBox = document.getElementById('resultBox');
+            var backdrop = document.getElementById('resultBackdrop');
+            var codeContainer = document.querySelector('.code-input-container');
+            var codeInput = document.querySelector('.code-input-field');
+            var submitBtn = document.querySelector('.code-input-submit');
+
+            // --- Ostrzeżenie o wiarygodności kodu ---
+            var warningClose = document.querySelector('.warning-close');
+            if (warningClose) {
+                warningClose.addEventListener('click', function () {
+                    document.querySelector('.warning-box').style.display = 'none';
+                });
+                warningClose.addEventListener('keydown', function (event) {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        warningClose.click();
+                    }
+                });
+            }
+
+            function showNotice(message) {
+                noticeEl.textContent = message;
+                noticeEl.hidden = false;
+            }
+
+            function hideNotice() {
+                noticeEl.hidden = true;
+            }
+
+            // --- Skaner ---
+            function onScanSuccess(decodedText) {
+                if (resultOpen) return;
+                handleCode(decodedText, 'qr');
+            }
+
+            function stopScanner() {
+                if (!scanner || !scanning) {
+                    scanning = false;
+                    return Promise.resolve();
+                }
+                scanning = false;
+                return scanner.stop().then(function () {
+                    try { scanner.clear(); } catch (e) { /* ignorujemy */ }
+                }).catch(function () { /* ignorujemy */ });
+            }
+
+            function startScanner() {
+                if (scanning || resultOpen) return;
+                if (typeof Html5Qrcode === 'undefined') {
+                    showNotice('Nie udało się wczytać modułu skanera (scanqr_files/html5-qrcode.js). Możesz wpisać kod ręcznie.');
+                    return;
+                }
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showNotice('Ta przeglądarka lub połączenie nie udostępnia kamery. Użyj przycisku „Wpisz kod”.');
+                    return;
+                }
+
+                hideNotice();
+                if (!scanner) scanner = new Html5Qrcode('reader', { verbose: false });
+                var config = { fps: 10 };
+
+                // Najpierw tylna kamera (telefon), potem dowolna dostępna (laptop).
+                scanner.start({ facingMode: 'environment' }, config, onScanSuccess, function () {})
+                    .then(function () { scanning = true; })
+                    .catch(function () {
+                        return scanner.start({ facingMode: 'user' }, config, onScanSuccess, function () {})
+                            .then(function () { scanning = true; });
+                    })
+                    .catch(function () {
+                        scanning = false;
+                        showNotice('Nie można uruchomić kamery (brak urządzenia lub odmowa dostępu). Możesz wpisać kod ręcznie.');
+                    });
+            }
+
+            // --- Okno wyniku ---
+            function showResult(success, titleText, descriptionText, codeText) {
+                resultOpen = true;
+                resultBox.innerHTML = '';
+
+                var icon = document.createElement('div');
+                icon.className = 'error_icon';
+                icon.innerHTML = success
+                    ? '<svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="35" fill="#22c55e"/><path d="M21 36l9 9 19-20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                    : '<svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="35" fill="#FF3B30"/><path d="M47 23L23 47M23 23L47 47" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+                resultBox.appendChild(icon);
+
+                var title = document.createElement('p');
+                title.className = 'error_title';
+                title.textContent = titleText;
+                resultBox.appendChild(title);
+
+                var description = document.createElement('p');
+                description.className = 'error_description';
+                description.textContent = descriptionText;
+                resultBox.appendChild(description);
+
+                if (codeText) {
+                    var code = document.createElement('p');
+                    code.className = 'result_code';
+                    code.textContent = codeText;
+                    resultBox.appendChild(code);
+                }
+
+                var again = document.createElement('button');
+                again.type = 'button';
+                again.className = 'error_button retry';
+                again.textContent = 'Skanuj ponownie';
+                again.addEventListener('click', function () {
+                    hideResult();
+                    startScanner();
+                });
+                resultBox.appendChild(again);
+
+                var back = document.createElement('button');
+                back.type = 'button';
+                back.className = 'error_button back';
+                back.textContent = 'Wróć';
+                back.addEventListener('click', function () { sendTo('qr'); });
+                resultBox.appendChild(back);
+
+                resultBox.style.display = 'block';
+                overlay.classList.add('error_open');
+                overlay.setAttribute('aria-hidden', 'false');
+            }
+
+            function hideResult() {
+                resultOpen = false;
+                overlay.classList.remove('error_open');
+                overlay.setAttribute('aria-hidden', 'true');
+                resultBox.style.display = 'none';
+            }
+
+            backdrop.addEventListener('click', function () {
+                if (!resultOpen) return;
+                hideResult();
+                startScanner();
+            });
+
+            // --- Wspólna obsługa kodu (zeskanowanego lub wpisanego) ---
+            function handleCode(text, source) {
+                if (resultOpen) return;
+                resultOpen = true;
+
+                var value = String(text || '').trim();
+                stopScanner().then(function () {
+                    if (source === 'manual' && !/^\d{6}$/.test(value)) {
+                        resultOpen = false;
+                        showResult(false, 'Nieprawidłowy kod', 'Kod musi składać się z 6 cyfr.', '');
+                        return;
+                    }
+                    if (!value) {
+                        resultOpen = false;
+                        showResult(false, 'Nieprawidłowy kod', 'Kod jest pusty.', '');
+                        return;
+                    }
+                    closeCodeInput();
+                    showResult(
+                        true,
+                        'Kod poprawny',
+                        source === 'manual'
+                            ? 'Wpisany kod ma poprawny format. Kurwa no wiesz jak 6 cyfrowy to pewnie dobry ale nie mi oceniac'
+                            : 'Kod QR zostal odczytany. Pewnie dobry jak 6 cyfrowy ale nie mi oceniac.',
+                        value
+                    );
+                });
+            }
+
+            // --- Ręczne wpisywanie kodu ---
+            function closeCodeInput() {
+                codeContainer.classList.remove('active');
+                setTimeout(function () {
+                    codeInput.value = '';
+                    submitBtn.disabled = true;
+                }, 300);
+            }
+
+            function submitCode() {
+                var value = codeInput.value.replace(/\D/g, '');
+                if (value.length !== 6) return;
+                handleCode(value, 'manual');
+            }
+
+            document.querySelector('.manual-input').addEventListener('click', function () {
+                codeContainer.classList.add('active');
+                setTimeout(function () { codeInput.focus(); }, 50);
+            });
+
+            document.getElementById('codeInputOverlay').addEventListener('click', closeCodeInput);
+            document.getElementById('codeInputClose').addEventListener('click', closeCodeInput);
+            document.getElementById('codeInputClose').addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    closeCodeInput();
+                }
+            });
+            submitBtn.addEventListener('click', submitCode);
+
+            codeInput.addEventListener('input', function (event) {
+                event.target.value = event.target.value.replace(/\D/g, '').slice(0, 6);
+                submitBtn.disabled = event.target.value.length !== 6;
+            });
+            codeInput.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' && !submitBtn.disabled) {
+                    event.preventDefault();
+                    submitCode();
+                }
+            });
+
+            window.addEventListener('pagehide', function () { stopScanner(); });
+
+            startScanner();
+        })();
+    </script>
+    <script src="assets/manifest.js"></script>
+</body>
+</html>

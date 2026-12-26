@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <title>mObywatel – mPrawo jazdy (demo)</title>
+    <meta charset="UTF-8">
+    <script src="assets/auth.js"></script>
+    <link rel="stylesheet" href="assets/main.css">
+    <link rel="stylesheet" href="assets/card.css?v=1.5">
+    <link rel="stylesheet" href="assets/license.css?v=2.1">
+    <link rel="icon" type="image/x-icon" href="assets/img/U7TRg0V.png">
+    <link rel="apple-touch-icon" href="assets/img/U7TRg0V.png">
+    <link rel="shortcut icon" href="assets/img/U7TRg0V.png">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#121212">
+</head>
+<body class="license_page">
+
+    <!-- Nagłówek – ten sam układ i rozmiary co w mDowodzie (card.html) -->
+    <div class="top_grid">
+        <div class="action_grid lic_back" onclick="sendTo('home')" role="button" tabindex="0" aria-label="Wróć do listy dokumentów">
+            <img src="assets/img/aXIO2NG.png" class="back_img" alt="">
+            <p class="back_text">Wróć</p>
+        </div>
+        <p class="title_text lic_title">mPrawo jazdy</p>
+        <img src="assets/img/VHNv1TC.png" class="help_img" alt="Pomoc" role="button" tabindex="0"
+             data-demo="Pomoc jest niedostępna w wersji demonstracyjnej.">
+    </div>
+
+    <div class="bottom_bar">
+        <div class="bottom_bar_grid">
+            <div class="bottom_element_grid" send="home">
+                <div class="bottom_element_image home_open home"></div>
+                <p class="bottom_element_text open">Dokumenty</p>
+            </div>
+            <div class="bottom_element_grid" send="services">
+                <div class="bottom_element_image services"></div>
+                <p class="bottom_element_text">Usługi</p>
+            </div>
+            <div class="bottom_element_grid" send="qr">
+                <div class="bottom_element_image qr"></div>
+                <p class="bottom_element_text">Kod QR</p>
+            </div>
+            <div class="bottom_element_grid" send="more">
+                <div class="bottom_element_image more"></div>
+                <p class="bottom_element_text">Więcej</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zakładki Główne / Tymczasowe -->
+    <div class="lic_tabs" role="tablist" aria-label="Widok dokumentu">
+        <button type="button" class="lic_tab is-active" id="tabGlowne" role="tab" aria-selected="true" aria-controls="panelGlowne" data-tab="glowne">Główne</button>
+        <button type="button" class="lic_tab" id="tabTymczasowe" role="tab" aria-selected="false" aria-controls="panelTymczasowe" data-tab="tymczasowe" tabindex="-1">Tymczasowe</button>
+    </div>
+
+    <!-- 1. Data i godzina (aktualizowane co sekundę) -->
+    <p class="time_text" id="time"></p>
+
+    <section class="lic_panel" id="panelGlowne" role="tabpanel" aria-labelledby="tabGlowne">
+        <!-- 2. Karta mPrawa jazdy: zdjęcie + dane osobowe, 3. flaga i orzeł (jak w mDowodzie) -->
+        <div class="id_image_data">
+            <img draggable="false" class="id_image lic_card_bg" src="assets/img/prawko-karta.png">
+            <div class="id_own_image lic_photo" style="background-image: url('assets/img/photo-placeholder.svg');" role="img" aria-label="Zdjęcie posiadacza prawa jazdy"></div>
+            <img draggable="false" src="assets/img/I7oPp72.gif" class="flag_video lic_flag" alt="">
+            <img draggable="false" src="assets/img/EbBJWYb.gif" class="eagle_video lic_eagle" alt="">
+            <p class="eagle_text">Rzeczpospolita<br>Polska</p>
+
+            <div class="id_data_grid">
+                <div class="data_holder">
+                    <p class="data_title" id="licName">JAN</p>
+                    <p class="data_value">Imię (imiona)</p>
+                </div>
+                <div class="data_holder">
+                    <p class="data_title" id="licSurname">KOWALSKI</p>
+                    <p class="data_value">Nazwisko</p>
+                </div>
+                <div class="data_holder">
+                    <p class="data_title" id="licBirthday">01.01.1990</p>
+                    <p class="data_title lic_birthplace" id="licBirthPlace">WARSZAWA</p>
+                    <p class="data_value">Data i miejsce urodzenia</p>
+                </div>
+                <div class="data_holder">
+                    <p class="data_title" id="licPesel">90010102957</p>
+                    <p class="data_value">Numer PESEL</p>
+                </div>
+                <div class="data_holder">
+                    <p class="data_title" id="licCategoriesCard">A, B1</p>
+                    <p class="data_value">Kategorie</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Status ważności dokumentu (jak w mDowodzie) -->
+        <div class="id_bottom lic_validity" id="licValidity">
+            <div class="bottom_grid">
+                <img class="bottom_image" src="assets/img/bdx9fzT.png" alt="">
+                <p class="bottom_text lic_status_text" id="licStatusText">Dokument ważny</p>
+            </div>
+        </div>
+
+        <!-- Skróty (te same rozmiary i układ co w mDowodzie) -->
+        <div class="top-buttons lic_shortcuts">
+            <button type="button" class="lic_shortcut" onclick="sendTo('qr')">
+                <div class="icon-circle">
+                    <img src="assets/img/DGBsoYY.png" alt="">
+                </div>
+                <span class="lic_shortcut_label">Potwierdź <br>swoje&nbsp;dane</span>
+            </button>
+
+            <button type="button" class="lic_shortcut" data-demo="Punkty karne – funkcja niedostępna w wersji demonstracyjnej.">
+                <div class="icon-circle">
+                    <img src="assets/img/ikona-punkty-karne.svg" alt="">
+                </div>
+                <span class="lic_shortcut_label">Punkty <br>karne</span>
+            </button>
+
+            <button type="button" class="lic_shortcut" data-demo="Stłuczka – funkcja niedostępna w wersji demonstracyjnej.">
+                <div class="icon-circle">
+                    <img src="assets/img/ikona-stluczka.svg" alt="">
+                </div>
+                <span class="lic_shortcut_label">Stłuczka</span>
+            </button>
+
+            <button type="button" class="lic_shortcut" onclick="sendTo('shortcuts')">
+                <div class="icon-circle">
+                    <img src="assets/img/KYGZHxe.png" alt="">
+                </div>
+                <span class="lic_shortcut_label">Pozostałe <br>skróty</span>
+            </button>
+        </div>
+
+        <!-- 5. Ostatnia aktualizacja + Aktualizuj (jak w mDowodzie) -->
+        <div class="bottom_holder lic_update" style="height: 90px; margin-bottom: 5px;">
+            <div class="bottom_update">
+                <div class="bottom_update_grid">
+                    <p class="bottom_update_text" style="margin-left: 0px;">Ostatnia aktualizacja</p>
+                    <p class="bottom_update_value bottom_update_value--lic" style="margin-left: 0px;"></p>
+                </div>
+                <button type="button" class="main_button update">Aktualizuj</button>
+            </div>
+        </div>
+
+        <!-- Dane dokumentu (jak karta pól w mDowodzie) -->
+        <div class="card custom-card lic_data">
+            <div class="field">
+                <label class="lic_row_label">Data ważności</label>
+                <strong class="lic_row_value" id="licExpiry">Bezterminowo</strong>
+            </div>
+            <div class="field">
+                <label class="lic_row_label">Data wydania</label>
+                <strong class="lic_row_value" id="licIssue">09.04.2010</strong>
+            </div>
+            <div class="field">
+                <label class="lic_row_label">Status blankietu</label>
+                <strong class="lic_row_value lic_status_row">
+                    <span class="lic_dot" id="licStatusDot" aria-hidden="true"></span>
+                    <span id="licStatus">Wydany</span>
+                </strong>
+            </div>
+            <div class="field">
+                <label class="lic_row_label">Numer dokumentu</label>
+                <strong class="lic_row_value" id="licNumber">03675/08/0463</strong>
+            </div>
+            <div class="field">
+                <label class="lic_row_label">Numer blankietu</label>
+                <strong class="lic_row_value" id="licBlankiet">J54323422</strong>
+            </div>
+            <div class="field">
+                <label class="lic_row_label">Organ wydający</label>
+                <strong class="lic_row_value" id="licOrgan">Starostwo Powiatowe w Lublinie</strong>
+            </div>
+            <div class="field">
+                <label class="lic_row_label">Ograniczenia</label>
+                <strong class="lic_row_value" id="licRestrictions">01.01, 02.01</strong>
+            </div>
+        </div>
+
+        <!-- Kategorie – rozwijane karty w stylu "Twoje dodatkowe dane" z mDowodu -->
+        <div class="lic_categories" id="licCategories"></div>
+
+        <!-- Niebieski box informacyjny (w ciemnym motywie) -->
+        <div class="bottom_holder lic_info">
+            <span class="lic_info_icon" aria-hidden="true">i</span>
+            <p class="lic_info_text">Chcesz poznać szczegółowe informacje o prezentowanych danych?
+                <button type="button" class="lic_info_link" data-demo="Szczegółowe informacje o danych są dostępne w pełnej wersji aplikacji (demo).">Dowiedz się więcej</button>
+            </p>
+        </div>
+    </section>
+
+    <section class="lic_panel" id="panelTymczasowe" role="tabpanel" aria-labelledby="tabTymczasowe" hidden>
+        <div class="bottom_holder lic_empty">
+            <svg class="lic_empty_icon" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="#4aa2fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="11" y="8" width="42" height="48" rx="7"/>
+                <path d="M20 22h24M20 32h24M20 42h14"/>
+            </svg>
+            <p class="lic_empty_title">Brak tymczasowego prawa jazdy</p>
+            <p class="lic_empty_text">Tymczasowe prawo jazdy pojawi się w tym miejscu po jego wygenerowaniu. W wersji demonstracyjnej ta funkcja jest niedostępna.</p>
+        </div>
+    </section>
+
+    <div class="bottomtesktern" style="height: 8px; margin-bottom: 120px;"></div>
+
+    <script src="assets/bar.js?v=1.1"></script>
+    <script src="assets/license.js?v=2.1"></script>
+    <script src="assets/manifest.js"></script>
+</body>
+</html>

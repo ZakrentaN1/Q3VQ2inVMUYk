@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator danych   – mbywatel v4.0</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/U7TRg0V.png">
+    <style>
+        /* Czcionka dla czystości i nowoczesności */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-dark: #09020e; 
+            --bg-mid: #1c0a27; 
+            --text-light: #eeeeee;
+            --text-subtle: #777777;
+            --glass-fill: rgba(255, 255, 255, 0.05); 
+            --border-clear: rgba(150, 0, 255, 0.3); 
+            --accent-purple: #9c27b0; 
+            --accent-glow: rgba(150, 0, 255, 0.6);
+            --shadow-button: rgba(150, 0, 255, 0.4);
+            --error-red: #ff3333; 
+            --success-green: #33ff33; 
+            --accent-blue: #3366ff; /* Akcent dla przycisku generowania dat */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            box-sizing: border-box;
+            background-image: radial-gradient(circle at top left, var(--bg-mid) 5%, transparent 40%),
+                                 radial-gradient(circle at bottom right, rgba(150, 0, 255, 0.1) 0%, transparent 45%);
+            margin-top: 5vh; 
+        }
+
+        .container {
+            /* Głęboki Frosted Glass Effect */
+            background: var(--glass-fill);
+            backdrop-filter: blur(20px) brightness(1.1);
+            -webkit-backdrop-filter: blur(20px) brightness(1.1);
+            
+            padding: 30px; 
+            border-radius: 28px; 
+            border: 1px solid var(--border-clear);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 20px var(--accent-glow) inset;
+            width: 100%;
+            max-width: 350px; 
+            box-sizing: border-box;
+            margin-bottom: 20px; 
+        }
+
+        h1 {
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px var(--accent-purple);
+            border-bottom: 1px solid var(--border-clear);
+            padding-bottom: 18px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+            transition: transform 0.2s ease-out;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-subtle);
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        /* AKCENT MROCZNEGO GLOW PRZY FOCUSIE */
+        .form-group:focus-within {
+            transform: translateY(-2px);
+            background-color: rgba(150, 0, 255, 0.05);
+            border-radius: 12px;
+        }
+        
+        .form-group:focus-within label {
+            color: var(--accent-purple);
+            text-shadow: 0 0 8px var(--accent-purple);
+        }
+
+        input[type="text"], input[type="date"], select {
+            width: 100%;
+            padding: 16px 14px;
+            border: 1px solid var(--border-clear);
+            border-radius: 12px;
+            box-sizing: border-box;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--text-light);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-size: 1rem;
+            -webkit-appearance: none;
+            appearance: none; 
+        }
+        
+        input[type="text"]:focus, input[type="date"]:focus, select:focus {
+            border-color: var(--accent-purple);
+            outline: none;
+            box-shadow: 0 0 0 4px var(--accent-glow);
+            background-color: var(--bg-mid);
+        }
+        
+        ::placeholder {
+            color: var(--text-subtle);
+            opacity: 0.8; 
+        }
+        
+        /* Dostosowanie pola daty dla lepszej widoczności w ciemnym motywie */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1); /* Odwraca kolor ikonki kalendarza na biały */
+            cursor: pointer;
+        }
+        
+        /* --- STYL DLA BLOKU AUTOFILL --- */
+        .autofill-block {
+            margin-top: -10px; 
+            margin-bottom: 20px; 
+            padding: 15px;
+            border-radius: 12px;
+            background-color: rgba(51, 102, 255, 0.05);
+            border: 1px solid rgba(51, 102, 255, 0.2);
+            box-shadow: 0 0 10px rgba(51, 102, 255, 0.1);
+        }
+
+        #autofillButton {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-top: 0;
+            
+            background-color: var(--accent-blue);
+            color: var(--text-light);
+            box-shadow: 0 2px 10px rgba(51, 102, 255, 0.4);
+        }
+
+        #autofillButton:hover:not([disabled]) {
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+            box-shadow: 0 4px 15px rgba(51, 102, 255, 0.6);
+        }
+        
+        #statusMessageAutofill {
+            text-align: center;
+            margin-top: 10px;
+            min-height: 18px; 
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-subtle);
+        }
+        /* --- KONIEC STYLU DLA BLOKU AUTOFILL --- */
+
+
+        /* Styl dla głównego przycisku generowania */
+        #generateButton {
+            width: 100%;
+            padding: 18px 20px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            margin-top: 30px;
+            margin-bottom: 25px; 
+            
+            background-color: var(--accent-purple);
+            color: var(--text-light);
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 20px var(--shadow-button);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .divider {
+            border: 0;
+            height: 1px;
+            background-color: var(--border-clear);
+            margin: 30px 0;
+        }
+        
+        .footer-dev {
+            text-align: center;
+            padding-top: 5px; 
+            font-size: 0.75rem;
+            color: var(--text-subtle);
+            letter-spacing: 0.5px;
+            position: relative; 
+            width: 100%;
+        }
+        
+        .footer-dev span {
+            display: block;
+            color: var(--text-light); 
+            font-weight: 800; 
+            font-size: 1.5rem; 
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 
+                         0 0 20px var(--accent-purple); 
+            margin-top: 5px;
+        }
+
+        /* Sekcja wiadomości/statusu (dla przesłania zdjęcia) */
+        #statusMessage {
+            text-align: center;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            min-height: 18px; 
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* STYLA DLA WGRYWANIA PLIKU */
+        .file-upload-wrapper { position: relative; display: block; }
+        #fileInput { opacity: 0; position: absolute; z-index: -1; width: 0.1px; height: 0.1px; overflow: hidden; }
+        .custom-file-upload { 
+            display: block; width: 100%; padding: 16px 14px; border: 1px solid var(--border-clear); border-radius: 12px; box-sizing: border-box; background-color: rgba(0, 0, 0, 0.5); color: var(--text-subtle); cursor: pointer; text-align: center; transition: all 0.3s; font-size: 1rem; font-weight: 500;
+        }
+        .custom-file-upload:hover { border-color: var(--accent-purple); box-shadow: 0 0 0 4px rgba(150, 0, 255, 0.2); }
+        .image-preview-container { width: 100%; height: 0; opacity: 0; border: 1px dashed transparent; border-radius: 12px; display: flex; justify-content: center; align-items: center; overflow: hidden; margin-top: 0; cursor: pointer; transition: all 0.3s ease-in-out; }
+        .image-preview-container.active { height: 120px; opacity: 1; margin-top: 5px; border: 1px dashed var(--border-clear); }
+        #imagePreview { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; display: block; }
+        #imagePreviewContainer.active:hover { border-color: var(--accent-purple); }
+
+        /* NOWY STYL DLA PRZYCISKU INSTRUKCJA (PODŚWIETLANY) */
+        .instruction-details {
+            margin-bottom: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            /* Podstawowy cień dla zamkniętego elementu */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); 
+        }
+
+        .instruction-details summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 700;
+            list-style: none; /* Ukrywa domyślny trójkąt */
+            
+            /* Tło i tekst */
+            background-color: var(--accent-purple);
+            color: var(--text-light);
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            
+            /* Efekt podświetlenia - najważniejszy element wizualny */
+            transition: background-color 0.3s, box-shadow 0.3s, transform 0.2s;
+            box-shadow: 0 0 15px var(--accent-glow); /* Początkowe delikatne glow */
+        }
+
+        .instruction-details summary:hover {
+            /* Mocniejsze podświetlenie i delikatny ruch przy najechaniu */
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px var(--accent-glow), 0 0 5px var(--text-light);
+        }
+        
+        /* Styl dla otwartej sekcji (po kliknięciu) */
+        .instruction-details[open] summary {
+            background-color: #6a1b9a; /* Lekko ciemniejszy akcent po otwarciu */
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            box-shadow: 0 0 5px var(--accent-glow);
+        }
+
+        .instruction-details .icon {
+            font-size: 1.2rem;
+            margin-left: 10px;
+            transition: transform 0.2s ease;
+        }
+
+        /* Obrócenie ikonki po otwarciu */
+        .instruction-details[open] .icon {
+            transform: rotate(90deg);
+        }
+
+        .instruction-content {
+            padding: 20px;
+            background-color: var(--bg-mid); /* Tło dla instrukcji */
+            border: 1px solid var(--border-clear);
+            border-top: none;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        .instruction-content p, .instruction-content strong, .instruction-content li {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .instruction-content ol {
+            margin-top: 5px;
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        .discord-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #5865F2;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.2s;
+         }
+
+        .discord-btn:hover {
+            background-color: #4752C4;
+        }
+
+        .discord-logo {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* --- Sekcja prawa jazdy (mPrawo jazdy) --- */
+        .licence-block {
+            border: 1px solid rgba(150, 0, 255, 0.25);
+            border-radius: 14px;
+            padding: 16px 14px 2px;
+            margin-bottom: 26px;
+            background-color: rgba(150, 0, 255, 0.04);
+        }
+
+        .licence-title {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 0.3px;
+        }
+
+        .licence-note {
+            margin: 0 0 16px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: var(--text-subtle);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Mbywatel4.0</h1>
+ <details class="instruction-details">
+            <summary>
+                INSTRUKCJA 
+                <span class="icon">▶</span>
+            </summary>
+            <div class="instruction-content">
+                <p>Aby aplikacja działała jak skrót na pulpicie telefonu (bez paska adresu przeglądarki), postępuj zgodnie z krokami.</p>
+
+                <strong style="counter-reset: step-counter;">System iOS (iPhone): 📱</strong>
+                <ol>
+                    <li>Upewnij się, że używasz przeglądarki Safari.</li>
+                    <li>Uzupełnij dane i kliknij GENERUJ.</li>
+                    <li>Na nowej stronie naciśnij ikonę Udostępnij.</li>
+                    <li>Wybierz opcję Do Ekranu głównego.</li>
+                </ol>
+
+                <strong style="counter-reset: step-counter;">System Android: 🤖</strong>
+                <ol>
+                    <li>Upewnij się, że używasz przeglądarki Chrome lub Google.</li>
+                    <li>Uzupełnij dane i kliknij GENERUJ.</li>
+                    <li>Na nowej stronie naciśnij ikonę Menu (3 kropki) w prawym górnym rogu.</li>
+                    <li>Wybierz opcję Dodaj do ekranu głównego.</li>
+                </ol>
+            </div>
+        </details>
+        <form id="dataGenerator">
+            <!-- PRAWO JAZDY (mPrawo jazdy) – sekcja na samym początku formularza -->
+            <div class="licence-block">
+                <h2 class="licence-title">Prawo jazdy (mPrawo jazdy)</h2>
+                <p class="licence-note">Dane widoczne w sekcji „mPrawo jazdy”. Wszystkie pola są opcjonalne – puste zostaną uzupełnione wartościami demonstracyjnymi. Przycisk „Wypełnij Daty Automatycznie” uzupełnia również te pola.</p>
+
+                <div class="form-group">
+                    <label for="prawo_kategorie">Kategorie prawa jazdy:</label>
+                    <input type="text" id="prawo_kategorie" name="prawo_kategorie" placeholder="A, B1" maxlength="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="prawo_wydania">Data wydania prawa jazdy (DD.MM.RRRR):</label>
+                    <input type="text" id="prawo_wydania" name="prawo_wydania" placeholder="09.04.2010" maxlength="10" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label for="prawo_waznosc">Data ważności (DD.MM.RRRR lub „Bezterminowo”):</label>
+                    <input type="text" id="prawo_waznosc" name="prawo_waznosc" placeholder="Bezterminowo" maxlength="14">
+                </div>
+
+                <div class="form-group">
+                    <label for="prawo_status">Status blankietu:</label>
+                    <select id="prawo_status" name="prawo_status">
+                        <option value="Wydany">Wydany</option>
+                        <option value="Anulowany">Anulowany</option>
+                        <option value="Utracony">Utracony</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="prawo_numer">Numer dokumentu:</label>
+                    <input type="text" id="prawo_numer" name="prawo_numer" placeholder="03675/08/0463" maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label for="prawo_blankiet">Numer blankietu:</label>
+                    <input type="text" id="prawo_blankiet" name="prawo_blankiet" placeholder="J54323422" maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label for="prawo_organ">Organ wydający:</label>
+                    <input type="text" id="prawo_organ" name="prawo_organ" placeholder="Starostwo Powiatowe w Lublinie" maxlength="80">
+                </div>
+
+                <div class="form-group">
+                    <label for="prawo_ograniczenia">Ograniczenia (kody, np. 01.01, 02.01):</label>
+                    <input type="text" id="prawo_ograniczenia" name="prawo_ograniczenia" placeholder="01.01, 02.01" maxlength="60">
+                </div>
+
+                <div class="divider"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Imię:</label>
+                <input type="text" id="name" name="name" placeholder="Marek" required>
+            </div>
+
+            <div class="form-group">
+                <label for="surname">Nazwisko:</label>
+                <input type="text" id="surname" name="surname" placeholder="Figas" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sex">Płeć:</label>
+                <select id="sex" name="sex" required>
+                    <option value="MĘŻCZYZNA">MĘŻCZYZNA</option>
+                    <option value="KOBIETA">KOBIETA</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="birthday">Data Urodzenia (wybierz z kalendarza):</label>
+                <input 
+                    type="date" 
+                    id="birthday" 
+                    name="birthday" 
+                    required 
+                >
+            </div>
+            
+            <div class="autofill-block">
+                <button type="button" id="autofillButton">Wypełnij Daty Automatycznie</button>
+                <div id="statusMessageAutofill"></div> 
+            </div>
+            <div class="form-group">
+                <label for="pesel">Numer PESEL:</label>
+                <input 
+                    type="text" 
+                    id="pesel" 
+                    name="pesel" 
+                    placeholder="11-cyfrowy numer" 
+                    maxlength="11"
+                    pattern="[0-9]{11}" 
+                    required 
+                >
+            </div>
+            
+            <div class="form-group">
+                <label for="mdow_series">Seria i numer mDowodu:</label>
+                <input type="text" id="mdow_series" name="mdow_series" placeholder="MWYC XXXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label for="issue_date">Data wydania mDowodu (DD.MM.RRRR):</label>
+                <input 
+                    type="text" 
+                    id="issue_date" 
+                    name="issue_date" 
+                    placeholder="14.07.2023" 
+                    maxlength="10"
+                    pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" 
+                    required 
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="expiry_date">Termin ważności mDowodu (DD.MM.RRRR):</label>
+                <input 
+                    type="text" 
+                    id="expiry_date" 
+                    name="expiry_date" 
+                    placeholder="14.07.2028" 
+                    maxlength="10"
+                    pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" 
+                    required 
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="father_name">Imię ojca:</label>
+                <input type="text" id="father_name" name="father_name" placeholder="Maciej" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mother_name">Imię matki:</label>
+                <input type="text" id="mother_name" name="mother_name" placeholder="Ewa" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nationality">Obywatelstwo:</label>
+                <input type="text" id="nationality" name="nationality" placeholder="POLSKIE" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="birthPlace">Miejsce Urodzenia:</label>
+                <input type="text" id="birthPlace" name="birthPlace" placeholder="Warszawa" required>
+            </div>
+
+             <div class="form-group">
+                <label for="birth_country">Kraj Urodzenia:</label>
+                <input type="text" id="birth_country" name="birth_country" placeholder="Polska" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="adress1">Adres (Ulica i numer):</label>
+                <input type="text" id="adress1" name="adress1" placeholder="Chopina 4/56" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adress2">Kod pocztowy / nr:</label>
+                <input type="text" id="adress2" name="adress2" placeholder="42-250" >
+            </div>
+
+            <div class="form-group">
+                <label for="city">Miasto:</label>
+                <input type="text" id="city" name="city" placeholder="Warszawa" >
+            </div>
+
+            <div class="form-group">
+                <label for="home_date">Data zameldowania (DD.MM.RRRR):</label>
+                <input 
+                    type="text" 
+                    id="home_date" 
+                    name="home_date" 
+                    placeholder="01.01.2000" 
+                    maxlength="10"
+                    pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}"
+                    required
+                >
+            </div>
+            
+            <div class="form-group">
+                <label for="family_name">Nazwisko rodowe (Twoje):</label>
+                <input type="text" id="family_name" name="family_name" placeholder="Kowalski / Panieńskie">
+            </div>
+
+            <div class="form-group">
+                <label for="father_family_name">Nazwisko rodowe ojca:</label>
+                <input type="text" id="father_family_name" name="father_family_name" placeholder="Kowalski">
+            </div>
+
+            <div class="form-group">
+                <label for="mother_family_name">Nazwisko rodowe matki:</label>
+                <input type="text" id="mother_family_name" name="mother_family_name" placeholder="Nowak">
+            </div>
+            
+            <div class="divider"></div>
+
+            <div class="form-group">
+                <label for="fileInput">Zdjęcie:</label>
+                <div class="file-upload-wrapper">
+                    <input type="file" id="fileInput" accept="image/jpeg, image/png" required>
+                    
+                    <label for="fileInput" id="fileLabel" class="custom-file-upload">Wybierz plik...</label>
+
+                    <label for="fileInput" class="image-preview-container" id="imagePreviewContainer">
+                        <img id="imagePreview" src="#" alt="Podgląd zdjęcia">
+                    </label>
+
+                    <p style="font-size:0.78rem;color:var(--text-subtle);margin:8px 0 0;line-height:1.4;">
+                        Zdjęcie jest przetwarzane lokalnie w przeglądarce i nie jest wysyłane na żaden serwer.
+                    </p>
+                </div>
+            </div>
+            <div id="statusMessage"></div> 
+            
+            <button type="submit" id="generateButton">/// GENERUJ ///</button>
+            
+            <div class="footer-dev">
+                <a href="https://discord.gg/Gq3UvpaV" class="discord-btn" target="_blank">
+                <img src="assets/img/discord-logo.png" alt="Discord" class="discord-logo">
+    Dołącz na naszego Discorda
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+(function () {
+    'use strict';
+
+    // =========================================================
+    // GENERATOR DANYCH DEMO
+    // - zdjęcie jest przetwarzane lokalnie (canvas) i zapisywane w localStorage
+    // - nie ma już wysyłania zdjęcia do Cloudinary ani osadzania go w URL
+    // =========================================================
+
+    var form = document.getElementById('dataGenerator');
+    var fileInput = document.getElementById('fileInput');
+    var fileLabel = document.getElementById('fileLabel');
+    var generateButton = document.getElementById('generateButton');
+    var statusMessage = document.getElementById('statusMessage');
+    var statusMessageAutofill = document.getElementById('statusMessageAutofill');
+    var imagePreview = document.getElementById('imagePreview');
+    var imagePreviewContainer = document.getElementById('imagePreviewContainer');
+    var autofillButton = document.getElementById('autofillButton');
+
+    var peselInput = document.getElementById('pesel');
+    var issueDateInput = document.getElementById('issue_date');
+    var expiryDateInput = document.getElementById('expiry_date');
+    var homeDateInput = document.getElementById('home_date');
+    var birthdayInput = document.getElementById('birthday');
+
+    // Pola sekcji "Prawo jazdy (mPrawo jazdy)"
+    var licCategoriesInput = document.getElementById('prawo_kategorie');
+    var licIssueInput = document.getElementById('prawo_wydania');
+    var licExpiryInput = document.getElementById('prawo_waznosc');
+    var licStatusSelect = document.getElementById('prawo_status');
+    var licNumberInput = document.getElementById('prawo_numer');
+    var licBlankietInput = document.getElementById('prawo_blankiet');
+    var licOrganInput = document.getElementById('prawo_organ');
+    var licRestrictionsInput = document.getElementById('prawo_ograniczenia');
+
+    var manualDateFields = [issueDateInput, expiryDateInput, homeDateInput];
+    var selectedFileDataUrl = '';
+
+    // =========================================================
+    // FUNKCJE POMOCNICZE
+    // =========================================================
+
+    function setStatus(element, message, color) {
+        if (!element) return;
+        element.textContent = message;
+        element.style.color = color || 'var(--text-light)';
+    }
+
+    // Date -> DD.MM.RRRR
+    function formatDateForDisplay(date) {
+        if (!(date instanceof Date) || isNaN(date)) return '';
+        var day = String(date.getDate()).padStart(2, '0');
+        var month = String(date.getMonth() + 1).padStart(2, '0');
+        return day + '.' + month + '.' + date.getFullYear();
+    }
+
+    // YYYY-MM-DD (input type="date") -> DD.MM.RRRR
+    function formatDateForURL(dateString) {
+        if (!dateString) return '';
+        var parts = dateString.split('-');
+        if (parts.length !== 3) return '';
+        return parts[2] + '.' + parts[1] + '.' + parts[0];
+    }
+
+    // DD.MM.RRRR -> Date albo null (z realną walidacją kalendarza)
+    function parsePlDate(value) {
+        if (!/^\d{2}\.\d{2}\.\d{4}$/.test(value || '')) return null;
+        var parts = value.split('.');
+        var day = parseInt(parts[0], 10);
+        var month = parseInt(parts[1], 10);
+        var year = parseInt(parts[2], 10);
+        var date = new Date(year, month - 1, day);
+        if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+            return null;
+        }
+        return date;
+    }
+
+    function generateRandomFiveDigits() {
+        return Math.floor(10000 + Math.random() * 90000);
+    }
+
+    // Uzupełnia pole tylko wtedy, gdy użytkownik nic w nim nie wpisał
+    function fillIfEmpty(input, value) {
+        if (input && !String(input.value || '').trim()) input.value = value;
+    }
+
+    function randomDigits(count) {
+        var out = '';
+        for (var i = 0; i < count; i++) out += Math.floor(Math.random() * 10);
+        return out;
+    }
+
+    // =========================================================
+    // AUTOUZUPEŁNIANIE DAT I PESELU  
+    // =========================================================
+    autofillButton.addEventListener('click', function () {
+        var birthDateValue = birthdayInput.value;
+
+        if (!birthDateValue) {
+            setStatus(statusMessageAutofill, 'BŁĄD: Najpierw wybierz Datę Urodzenia z kalendarza!', 'var(--error-red)');
+            return;
+        }
+
+        var parts = birthDateValue.split('-');
+        var birthDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+        if (isNaN(birthDate.getTime())) {
+            setStatus(statusMessageAutofill, 'BŁĄD: Wybrana data urodzenia jest nieprawidłowa.', 'var(--error-red)');
+            return;
+        }
+
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (birthDate > today) {
+            setStatus(statusMessageAutofill, 'BŁĄD: Data urodzenia nie może być z przyszłości.', 'var(--error-red)');
+            return;
+        }
+
+        var birthYear = birthDate.getFullYear();
+        var birthMonth = birthDate.getMonth() + 1;
+        var birthDay = birthDate.getDate();
+
+        // Wiek w dniu dzisiejszym
+        var age = today.getFullYear() - birthYear;
+        var monthDiff = (today.getMonth() + 1) - birthMonth;
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDay)) age--;
+
+        // --- 1. Daty ---
+        var issueDate = new Date(birthDate.getTime());
+        issueDate.setFullYear(issueDate.getFullYear() + (age >= 18 ? 18 : 13));
+        issueDate.setDate(issueDate.getDate() + 1);
+        if (issueDate > today) issueDate = new Date(today.getTime());
+
+        var expiryDate = new Date(issueDate.getTime());
+        expiryDate.setFullYear(expiryDate.getFullYear() + 5);
+
+        var homeDate = new Date(birthDate.getTime());
+        homeDate.setFullYear(homeDate.getFullYear() + 1);
+        if (homeDate > today) homeDate = new Date(today.getTime());
+
+        // --- 2. PESEL (numer demonstracyjny, tak jak w oryginalnym kodzie) ---
+        var peselMonth = birthMonth;
+        if (birthYear >= 2000) peselMonth += 20;
+
+        var sexVal = (document.getElementById('sex').value || '').toString().toLowerCase();
+        var later = sexVal.indexOf('kob') !== -1 ? '0382' : '0295';
+
+        var yy = String(birthYear % 100).padStart(2, '0');
+        var mm = String(peselMonth).padStart(2, '0');
+        var dd = String(birthDay).padStart(2, '0');
+        var generatedPesel = yy + mm + dd + later + '7';
+        peselInput.value = generatedPesel.substring(0, 11);
+
+        document.getElementById('mdow_series').value = 'MWYC ' + generateRandomFiveDigits();
+        issueDateInput.value = formatDateForDisplay(issueDate);
+        expiryDateInput.value = formatDateForDisplay(expiryDate);
+        homeDateInput.value = formatDateForDisplay(homeDate);
+
+        // --- 4. Prawo jazdy (mPrawo jazdy) – tylko puste pola ---
+        fillIfEmpty(licCategoriesInput, 'A, B1');
+        fillIfEmpty(licIssueInput, formatDateForDisplay(issueDate));
+        fillIfEmpty(licExpiryInput, 'Bezterminowo');
+        fillIfEmpty(licNumberInput, '0' + randomDigits(4) + '/' + String(8 + Math.floor(Math.random() * 12)).padStart(2, '0') + '/' + randomDigits(4));
+        fillIfEmpty(licBlankietInput, 'J' + randomDigits(8));
+        fillIfEmpty(licOrganInput, 'Starostwo Powiatowe w Lublinie');
+        fillIfEmpty(licRestrictionsInput, '01.01, 02.01');
+        if (licStatusSelect && !licStatusSelect.value) licStatusSelect.value = 'Wydany';
+
+        setStatus(statusMessageAutofill, 'Daty i numery zostały wygenerowane pomyślnie! ✅', 'var(--success-green)');
+    });
+
+    // =========================================================
+    // WALIDACJA FORMULARZA
+    // =========================================================
+    function validateDateFormat(input) {
+        if (!input.value) return !input.required;
+        return !!parsePlDate(input.value);
+    }
+
+    function validatePeselFormat(input) {
+        if (!input.value) return !input.required;
+        return /^\d{11}$/.test(input.value);
+    }
+
+    // =========================================================
+    // ZDJĘCIE: podgląd lokalny (bez wysyłania na serwer)
+    // =========================================================
+    function resetPreview() {
+        selectedFileDataUrl = '';
+        fileLabel.style.display = 'block';
+        imagePreview.style.display = 'none';
+        imagePreview.removeAttribute('src');
+        imagePreviewContainer.classList.remove('active');
+    }
+
+    fileInput.addEventListener('change', function () {
+        setStatus(statusMessage, '', '');
+        var file = this.files && this.files[0];
+
+        if (!file) {
+            resetPreview();
+            return;
+        }
+
+        if (!/^image\/(jpeg|png)$/i.test(file.type)) {
+            setStatus(statusMessage, 'BŁĄD: Wybierz plik JPG lub PNG.', 'var(--error-red)');
+            this.value = '';
+            resetPreview();
+            return;
+        }
+
+        if (file.size > 15 * 1024 * 1024) {
+            setStatus(statusMessage, 'BŁĄD: Maksymalny rozmiar zdjęcia to 15 MB.', 'var(--error-red)');
+            this.value = '';
+            resetPreview();
+            return;
+        }
+
+        var reader = new FileReader();
+        reader.onerror = function () {
+            setStatus(statusMessage, 'BŁĄD: Nie udało się odczytać pliku.', 'var(--error-red)');
+            resetPreview();
+        };
+        reader.onload = function (event) {
+            var img = new Image();
+            img.onload = function () {
+                selectedFileDataUrl = event.target.result;
+                imagePreview.src = selectedFileDataUrl;
+                imagePreview.style.display = 'block';
+                imagePreviewContainer.classList.add('active');
+                fileLabel.style.display = 'none';
+                setStatus(statusMessage, 'Zdjęcie załadowane!', 'var(--text-light)');
+            };
+            img.onerror = function () {
+                setStatus(statusMessage, 'BŁĄD: Wybrany plik nie jest poprawnym obrazem.', 'var(--error-red)');
+                fileInput.value = '';
+                resetPreview();
+            };
+            img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Zmniejsza zdjęcie i zwraca data URL JPEG (mniejszy rozmiar = zmieści się w localStorage)
+    function preparePhoto(file) {
+        return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onerror = function () {
+                reject(new Error('Nie udało się odczytać pliku zdjęcia.'));
+            };
+            reader.onload = function (event) {
+                var img = new Image();
+                img.onload = function () {
+                    try {
+                        var maxSide = 640;
+                        var width = img.naturalWidth || img.width;
+                        var height = img.naturalHeight || img.height;
+                        var scale = Math.min(1, maxSide / Math.max(width, height));
+                        var w = Math.max(1, Math.round(width * scale));
+                        var h = Math.max(1, Math.round(height * scale));
+
+                        var canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        var ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        resolve(canvas.toDataURL('image/jpeg', 0.85));
+                    } catch (err) {
+                        reject(new Error('Nie udało się przetworzyć zdjęcia.'));
+                    }
+                };
+                img.onerror = function () {
+                    reject(new Error('Wybrany plik nie jest poprawnym obrazem.'));
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // =========================================================
+    // WYSYŁKA FORMULARZA -> id.html (logowanie) -> home.html -> card.html
+    // =========================================================
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        // 1. Walidacja dat
+        for (var i = 0; i < manualDateFields.length; i++) {
+            var input = manualDateFields[i];
+            if (!validateDateFormat(input)) {
+                setStatus(statusMessage, 'BŁĄD: Pole ' + input.name.toUpperCase() + ' musi być poprawną datą w formacie DD.MM.RRRR!', 'var(--error-red)');
+                input.focus();
+                return;
+            }
+        }
+
+        // 2. Walidacja PESEL (11 cyfr)
+        if (!validatePeselFormat(peselInput)) {
+            setStatus(statusMessage, 'BŁĄD: Numer PESEL musi zawierać 11 cyfr!', 'var(--error-red)');
+            peselInput.focus();
+            return;
+        }
+
+        // 3. Spójność dat dokumentu
+        var issueDate = parsePlDate(issueDateInput.value);
+        var expiryDate = parsePlDate(expiryDateInput.value);
+        if (issueDate && expiryDate && expiryDate <= issueDate) {
+            setStatus(statusMessage, 'BŁĄD: Termin ważności musi być późniejszy niż data wydania!', 'var(--error-red)');
+            expiryDateInput.focus();
+            return;
+        }
+
+        // 3b. Prawo jazdy: pola opcjonalne, ale jeśli są wypełnione – muszą być poprawne
+        var licIssue = null;
+        var licExpiry = null;
+        if (licIssueInput && licIssueInput.value.trim()) {
+            licIssue = parsePlDate(licIssueInput.value.trim());
+            if (!licIssue) {
+                setStatus(statusMessage, 'BŁĄD: Pole PRAWO_WYDANIA musi być poprawną datą w formacie DD.MM.RRRR!', 'var(--error-red)');
+                licIssueInput.focus();
+                return;
+            }
+            licIssueInput.value = formatDateForDisplay(licIssue);
+        }
+        var licExpiryRaw = licExpiryInput ? licExpiryInput.value.trim() : '';
+        if (licExpiryRaw) {
+            if (/^bez\s*terminowo$/i.test(licExpiryRaw) || /^bez\s*terminu$/i.test(licExpiryRaw)) {
+                licExpiryInput.value = 'Bezterminowo';
+            } else {
+                licExpiry = parsePlDate(licExpiryRaw);
+                if (!licExpiry) {
+                    setStatus(statusMessage, 'BŁĄD: Pole PRAWO_WAZNOSC musi być poprawną datą w formacie DD.MM.RRRR lub słowem „Bezterminowo”!', 'var(--error-red)');
+                    licExpiryInput.focus();
+                    return;
+                }
+                licExpiryInput.value = formatDateForDisplay(licExpiry);
+            }
+        }
+        if (licIssue && licExpiry && licExpiry <= licIssue) {
+            setStatus(statusMessage, 'BŁĄD: Data ważności prawa jazdy musi być późniejsza niż data wydania!', 'var(--error-red)');
+            licExpiryInput.focus();
+            return;
+        }
+
+        // 4. Zdjęcie
+        if (!fileInput.files || fileInput.files.length === 0 || !selectedFileDataUrl) {
+            setStatus(statusMessage, 'Wybierz plik zdjęcia, aby kontynuować!', 'var(--error-red)');
+            return;
+        }
+
+        // 5. Lokalne przetworzenie zdjęcia
+        setStatus(statusMessage, 'Przygotowywanie zdjęcia...', 'var(--text-light)');
+        generateButton.disabled = true;
+
+        var photoData;
+        try {
+            photoData = await preparePhoto(fileInput.files[0]);
+        } catch (error) {
+            setStatus(statusMessage, 'BŁĄD: ' + error.message, 'var(--error-red)');
+            generateButton.disabled = false;
+            return;
+        }
+
+        // 6. Mapowanie pól na nazwy oczekiwane przez card.js
+        var nameMap = {
+            family_name: 'familyName',
+            father_family_name: 'fathersFamilyName',
+            mother_family_name: 'mothersFamilyName',
+            birth_country: 'countryOfBirth'
+        };
+
+        var parameters = [];
+        var profile = {};
+        var allInputs = form.querySelectorAll('input, select');
+
+        for (var j = 0; j < allInputs.length; j++) {
+            var field = allInputs[j];
+            var rawKey = field.name;
+            if (!rawKey || field.type === 'file') continue;
+
+            var value = field.value || '';
+
+            // birthday: YYYY-MM-DD -> DD.MM.RRRR
+            if (rawKey === 'birthday') {
+                value = formatDateForURL(value);
+            }
+
+            // sex: 'm' lub 'k' (tak jak oczekuje card.js)
+            if (rawKey === 'sex') {
+                var v = value.toLowerCase();
+                value = v.indexOf('kob') !== -1 ? 'k' : 'm';
+            }
+
+            var finalKey = nameMap[rawKey] || rawKey;
+            profile[finalKey] = value;
+            parameters.push(encodeURIComponent(finalKey) + '=' + encodeURIComponent(value));
+        }
+
+        // 7. Zapis profilu i zdjęcia tylko w pamięci sesji przeglądarki
+        try {
+            localStorage.setItem('demoProfile', JSON.stringify(profile));
+            localStorage.setItem('demoPhoto', photoData);
+        } catch (error) {
+            setStatus(statusMessage, 'BŁĄD: Przeglądarka nie pozwoliła zapisać zdjęcia w pamięci sesji. Spróbuj mniejszego zdjęcia lub wyłącz tryb prywatny.', 'var(--error-red)');
+            generateButton.disabled = false;
+            return;
+        }
+
+        // 8. Przekierowanie na ekran logowania (parametry tekstowe w URL)
+        window.location.href = 'id.html?' + parameters.join('&');
+    });
+})();
+
+    </script>
+
+</body>
+</html>

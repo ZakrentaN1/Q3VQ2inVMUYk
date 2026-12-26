@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>mObywatel – Zastrzeż PESEL  </title>
+    <script src="assets/auth.js"></script>
+    <link rel="stylesheet" href="assets/main.css">
+    <link rel="stylesheet" href="assets/pesel.css?v=1.1">
+    <link rel="icon" type="image/x-icon" href="assets/img/U7TRg0V.png">
+    <link rel="apple-touch-icon" href="assets/img/U7TRg0V.png">
+    <link rel="shortcut icon" href="assets/img/U7TRg0V.png">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+    <div class="top_grid">
+        <div class="action_grid" onclick="sendTo('card')" role="button" tabindex="0">
+            <img src="assets/img/aXIO2NG.png" class="back_img" alt="">
+            <p class="back_text">mDowód</p>
+        </div>
+        <p class="title_text">Zastrzeż PESEL</p>
+        <img src="assets/img/C9VjlIn.png" class="help_img" alt="Pomoc" role="button" tabindex="0"
+             data-demo="Pomoc jest niedostępna w wersji demonstracyjnej.">
+    </div>
+
+    <div class="container">
+        <div class="icon-section">
+            <div class="icon-circle">
+                <img src="assets/img/rvs4IPM.png" alt="">
+            </div>
+        </div>
+        <div class="titleall">
+            <div class="title" id="peselTitle">Twój PESEL jest<br>niezastrzeżony</div>
+            <div class="subtitle">Zastrzeż PESEL, żeby nikt nie wykorzystał<br>go bez Twojej wiedzy.</div>
+        </div>
+        <div class="button-wrapper">
+            <div class="button" id="peselButton" role="button" tabindex="0" aria-pressed="false">
+                <span id="peselButtonLabel">Zastrzeż PESEL</span>
+                <div class="action" id="peselAction">Zastrzeż</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-item">Kto sprawdzał Twój PESEL</div>
+            <div class="section-item">Twoje zmiany</div>
+        </div>
+    </div>
+
+    <script src="assets/bar.js?v=1.1"></script>
+    <script>
+        // Przełącznik demonstracyjny – zmienia tylko wygląd strony (bez żadnego serwera).
+        (function () {
+            var reserved = false;
+            var button = document.getElementById('peselButton');
+            var title = document.getElementById('peselTitle');
+            var label = document.getElementById('peselButtonLabel');
+            var action = document.getElementById('peselAction');
+
+            function render(notify) {
+                title.innerHTML = reserved ? 'Twój PESEL jest<br>zastrzeżony' : 'Twój PESEL jest<br>niezastrzeżony';
+                label.textContent = reserved ? 'Odwołaj zastrzeżenie' : 'Zastrzeż PESEL';
+                action.textContent = reserved ? 'Odwołaj' : 'Zastrzeż';
+                button.setAttribute('aria-pressed', String(reserved));
+                if (notify && typeof showToast === 'function') {
+                    showToast(reserved
+                        ? 'Demo: PESEL oznaczono jako zastrzeżony (zmiana tylko wizualna).'
+                        : 'Demo: PESEL oznaczono jako niezastrzeżony (zmiana tylko wizualna).');
+                }
+            }
+
+            button.addEventListener('click', function () {
+                reserved = !reserved;
+                render(true);
+            });
+            button.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    button.click();
+                }
+            });
+            render();
+        })();
+    </script>
+    <script src="assets/manifest.js"></script>
+</body>
+</html>

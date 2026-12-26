@@ -1,0 +1,148 @@
+.back_img{
+    width: 9px;
+    margin-right: 4px;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+
+.back_text{
+    color: var(--text);
+    font-weight: 500;
+    font-size: 18px;
+    height: max-content;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+.help_img {
+    width: 28px;
+    margin-right: 10px;
+    margin-left: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    cursor: pointer;
+}
+/* Stały nagłówek (60px) + margines; dolny padding pozwala przewinąć treść ponad dolny pasek nawigacji */
+.container{
+    padding-top: 76px;
+    padding-bottom: 126px;
+    box-sizing: border-box;
+}
+
+.show_title{
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    color: white;
+    margin-top: 0;
+    text-align: left;
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    margin-bottom: auto;
+}
+
+.show_description{
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.38;
+    text-align: left;
+    margin-top: 6px;
+    margin-bottom: auto;
+    color: white;
+}
+
+.frame{
+    margin-top: 14px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 20px;
+    height: max-content;
+    background-color: var(--secondary);
+    margin-bottom: 0px;
+}
+
+.qr_image{
+    margin-left: auto;
+    margin-right: auto;
+    width: max-content;
+    height: max-content;
+    display: block;
+    overflow: hidden;
+}
+
+.qr_image img{
+    padding: 10px;
+    background-color: white;
+    margin-top: 14px;
+    margin-bottom: 10px;
+}
+
+.numbers{
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 38px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-top: -4px;
+    margin-bottom: 0;
+    color: white;
+}
+
+.loading{
+    margin-top: -8px;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: var(--gray);
+    height: 5px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.loading_bar{
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: var(--text);
+    border-radius: 10px;
+}
+
+.expire{
+    margin-top: 12px;
+    margin-bottom: 0;
+    text-align: center;
+    height: 28px;
+    color: white;
+    font-size: 15px;
+}
+
+.expire_highlight{
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+}
+
+.bottom_frame{
+    margin-top: 10px;
+    margin-bottom: 0;
+    display: grid;
+    grid-template-columns: 50% 50%;
+}
+
+.frame_image{
+    height: 38px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
