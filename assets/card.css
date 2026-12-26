@@ -4,53 +4,68 @@ body .bottom_bar{
 
 .top-buttons {
     display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin: 20px 8px 24px;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 18px 2.5% 24px;
     flex-wrap: nowrap;
-}
-
-@media (max-width: 360px) {
-    .top-buttons {
-        gap: 6px;
-        margin-left: 4px;
-        margin-right: 4px;
-    }
-    .top-buttons button {
-        font-size: 13px;
-    }
 }
 
 .top-buttons button {
     background: none;
     border: none;
+    padding: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 98px;
     display: flex;
     flex-direction: column;
     align-items: center;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 13px;
+    line-height: 1.2;
     font-family: Poppins, sans-serif;
     color: #cacacc;
-    width: 70px;
     text-align: center;
 }
 
 .icon-circle {
-    width: 67px;
-    aspect-ratio: 1 / 1;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
     background: var(--background2);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 .icon-circle img {
-    width: 31px;
-    height: 31px;
+    width: 28px;
+    height: 28px;
     object-fit: contain;
+}
+
+@media (max-width: 360px) {
+    .top-buttons {
+        gap: 4px;
+        margin-left: 2%;
+        margin-right: 2%;
+    }
+    .top-buttons button {
+        font-size: 11.5px;
+    }
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        flex-basis: 50px;
+    }
+    .icon-circle img {
+        width: 24px;
+        height: 24px;
+    }
 }
 
 .container {
@@ -162,6 +177,7 @@ body .bottom_bar{
     z-index: 0;
     width: 95%;
     height: auto;
+    max-width: none;
     background: linear-gradient(135deg, #f3f7fc, #b7d1ee);
     margin-left: auto;
     margin-right: auto;
@@ -632,6 +648,7 @@ body .bottom_bar{
     margin-right: auto;
     font-family: "Poppins", sans-serif;
 }
+
 .field {
     margin-bottom: 20px;
     padding-bottom: 15px;
