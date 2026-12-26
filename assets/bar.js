@@ -28,8 +28,6 @@ function sendTo(key) {
 function logout() {
     try {
         localStorage.removeItem('demoAuth');
-        localStorage.removeItem('demoProfile');
-        localStorage.removeItem('demoPhoto');
     } catch (e) { /* ignorujemy */ }
     location.href = 'id.html';
 }
