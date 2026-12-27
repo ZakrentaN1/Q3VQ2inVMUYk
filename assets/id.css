@@ -278,3 +278,20 @@ html, body {
     display: block;       
     text-align: center;   
 }
+
+body::after {
+    content: "DEBCZA SPOCIK NASZ IDOL – Zosia YFL\ASzewczyk to chlopczyk na liscia – Franiues";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    pointer-events: none;
+    color: #ffffff;
+    font-size: clamp(11px, 2.6vw, 20px);
+    font-weight: 700;
+    text-align: center;
+    white-space: pre;
+    line-height: 1.6;
+    max-width: 96vw;
+}
