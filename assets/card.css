@@ -176,7 +176,8 @@ body .bottom_bar{
 .id_image{
     z-index: 0;
     width: 95%;
-    height: auto;
+    aspect-ratio: 1529 / 1600; /*1529x2034, 860x640*/
+    object-fit: cover;
     max-width: none;
     background: linear-gradient(135deg, #f3f7fc, #b7d1ee);
     margin-left: auto;
@@ -185,7 +186,7 @@ body .bottom_bar{
     pointer-events: none;
     box-shadow: var(--shadow);
     clip-path: inset(-10px -10px 0px -10px);
-    border-radius: 15px 15px 0px 0px;
+    border-radius: 19px 19px 0px 0px;
 }
 
 .other_grid{
@@ -242,7 +243,6 @@ body .bottom_bar{
 .id_own_image{
     pointer-events: none;
     filter: grayscale(1);
-    box-shadow: 0px 0px 5px white;
     box-shadow: inset 0px 0px 12px rgba(255, 255, 255, 0.18);
     position: absolute;
     top: 5%;
@@ -437,7 +437,6 @@ body .bottom_bar{
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
     height: 100%;
     z-index: 2;
     width: 0%;
@@ -455,7 +454,6 @@ body .bottom_bar{
     transition: 400ms;
     height: 90%;
     position: fixed;
-    bottom: 0;
     bottom: -2000px;
     left: 0;
     width: 100%;
@@ -550,10 +548,9 @@ body .bottom_bar{
 }
 
 .page_other .confirm_title{
-    margin-left: 0;
+    margin-left: 30px;
     margin-right: auto;
     margin-top: 30px;
-    margin-left: 30px;
     margin-bottom: 10px;
 }
 
