@@ -1,60 +1,71 @@
-
 body .bottom_bar{
     z-index: 1;
 }
 
 .top-buttons {
     display: flex;
-    justify-content: center;
-    gap: clamp(6px, 3.5vw, 37px);
-    margin: 25px 8px 30px;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 18px 2.5% 24px;
     flex-wrap: nowrap;
-}
-
-/* Na wąskich telefonach (320–360 px) zmniejszamy odstępy i czcionkę etykiet
-   skrótów, żeby nic nie wystawało poza ekran i sąsiednie etykiety się nie
-   sklejały (np. „Potwierdź swoje dane” i „Dane dowodu osobistego”). */
-@media (max-width: 360px) {
-    .top-buttons {
-        gap: 6px;
-        margin-left: 4px;
-        margin-right: 4px;
-    }
-    .top-buttons button {
-        font-size: 13px;
-    }
 }
 
 .top-buttons button {
     background: none;
     border: none;
+    padding: 0;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 98px;
     display: flex;
     flex-direction: column;
     align-items: center;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 13px;
+    line-height: 1.2;
     font-family: Poppins, sans-serif;
     color: #cacacc;
-    width: 70px; 
     text-align: center;
 }
 
 .icon-circle {
-    width: 67px;
-    aspect-ratio: 1 / 1; 
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
     background: var(--background2);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 .icon-circle img {
-    width: 31px;
-    height: 31px;
+    width: 28px;
+    height: 28px;
     object-fit: contain;
+}
+
+@media (max-width: 360px) {
+    .top-buttons {
+        gap: 4px;
+        margin-left: 2%;
+        margin-right: 2%;
+    }
+    .top-buttons button {
+        font-size: 11.5px;
+    }
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        flex-basis: 50px;
+    }
+    .icon-circle img {
+        width: 24px;
+        height: 24px;
+    }
 }
 
 .container {
@@ -62,7 +73,6 @@ body .bottom_bar{
     margin: auto;
     margin-top: 100px;
 }
-
 
 .back_img{
     width: 9px;
@@ -94,7 +104,7 @@ body .bottom_bar{
     color: #eeeeee;
     text-align: center;
     width: 100%;
-    font-weight: 500; 
+    font-weight: 500;
     margin-top: auto;
     margin-bottom: auto;
     height: max-content;
@@ -102,31 +112,29 @@ body .bottom_bar{
 
 .id_data_grid{
     position: absolute;
-    top: 4%;
-    bottom: 6%;
+    top: 18px;
     left: 50%;
     width: 44%;
     display: grid;
     grid-template-columns: 100%;
-    grid-template-rows: repeat(5, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-rows: 70px;
 }
 
 .data_value{
     color: #52575f;
     height: max-content;
-    margin-top: 0;
-    margin-bottom: 0;
-    font-size: clamp(10px, 3.3vw, 13px);
-    line-height: 1.2;
+    margin-top: auto;
+    margin-bottom: auto;
+    font-size: 15px;
 }
 
 .data_holder{
     width: 100%;
-    height: 100%;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    height: max-content;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: max-content max-content;
 }
 
 .flag_video{
@@ -153,11 +161,11 @@ body .bottom_bar{
 .data_title{
     font-weight: 600;
     color: var(--font2);
-    font-size: clamp(13px, 4.2vw, 17px);
+    font-size: 18px;
     line-height: 1.2;
     height: max-content;
-    margin-top: 0;
-    margin-bottom: 0;
+    margin-top: auto;
+    margin-bottom: auto;
     overflow-wrap: anywhere;
 }
 
@@ -168,9 +176,9 @@ body .bottom_bar{
 .id_image{
     z-index: 0;
     width: 95%;
-    height: auto;
     aspect-ratio: 1529 / 1380; /*1529x2034, 860x640*/
     object-fit: cover;
+    max-width: none;
     background: linear-gradient(135deg, #f3f7fc, #b7d1ee);
     margin-left: auto;
     margin-right: auto;
@@ -235,7 +243,6 @@ body .bottom_bar{
 .id_own_image{
     pointer-events: none;
     filter: grayscale(1);
-    box-shadow: 0px 0px 5px white;
     box-shadow: inset 0px 0px 12px rgba(255, 255, 255, 0.18);
     position: absolute;
     top: 5%;
@@ -361,12 +368,11 @@ body .bottom_bar{
     margin-top: 10px;
     margin-bottom: 10px;
     overflow: hidden;
-    transition: 200ms; 
+    transition: 200ms;
 }
 
 .info_holder .bottom_grid{
     height: 90px;
-    
 }
 
 .info_holder{
@@ -431,7 +437,6 @@ body .bottom_bar{
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
     height: 100%;
     z-index: 2;
     width: 0%;
@@ -449,7 +454,6 @@ body .bottom_bar{
     transition: 400ms;
     height: 90%;
     position: fixed;
-    bottom: 0;
     bottom: -2000px;
     left: 0;
     width: 100%;
@@ -535,8 +539,6 @@ body .bottom_bar{
     font-weight: 600;
 }
 
-/* Oryginalne grafiki z Imgura zostały usunięte (403/placeholder).
-   Zamiast martwych linków używamy lokalnych gradientów. */
 .card_1{
     background-image: linear-gradient(135deg, #1e5fa8, #4aa2fc);
 }
@@ -546,10 +548,9 @@ body .bottom_bar{
 }
 
 .page_other .confirm_title{
-    margin-left: 0;
+    margin-left: 30px;
     margin-right: auto;
     margin-top: 30px;
-    margin-left: 30px;
     margin-bottom: 10px;
 }
 
@@ -644,11 +645,12 @@ body .bottom_bar{
     margin-right: auto;
     font-family: "Poppins", sans-serif;
 }
+
 .field {
     margin-bottom: 20px;
     padding-bottom: 15px;
     border-bottom: 1px solid #323332;
-    color: white
+    color: white;
 }
 
 .field:last-child {
@@ -662,7 +664,6 @@ body .bottom_bar{
     color: #ffffff;
     display: block;
     margin-bottom: 5px;
-    
 }
 
 .field strong {
@@ -671,7 +672,6 @@ body .bottom_bar{
     color: #ffffff;
     font-weight: 500;
 }
-
 
 .value-copy {
     display: flex;
@@ -705,6 +705,5 @@ body .bottom_bar{
     font-family: sans-serif;
     color: #383838;
     font-weight: 600;
-    text-align: center; 
+    text-align: center;
 }
-

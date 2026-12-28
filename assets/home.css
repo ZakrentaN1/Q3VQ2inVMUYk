@@ -131,7 +131,7 @@ html, body {
   position: relative;
   overflow: hidden;
   top: 31.6%;
-  height: 51%; /* dopasuj 34%–48% pod oko */
+  height: 45%; /* dopasuj 34%–48% pod oko */
   z-index: 4;
   border-radius: 17px;
   background-image: url("img/mojepojazdy.png");
