@@ -371,6 +371,74 @@
             color: var(--text-subtle);
         }
 
+        /* --- Sekcja pojazdu (Moje pojazdy) --- */
+        .vehicle-block {
+            border-color: rgba(51, 102, 255, 0.28);
+            background-color: rgba(51, 102, 255, 0.045);
+        }
+
+        .vehicle-subtitle {
+            margin: 18px 0 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            color: var(--text-light);
+        }
+
+        .input-with-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .gen-mini-btn {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid rgba(51, 102, 255, 0.55);
+            border-radius: 12px;
+            background-color: var(--accent-blue);
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 10px rgba(51, 102, 255, 0.3);
+        }
+
+        .gen-mini-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.1);
+            box-shadow: 0 4px 14px rgba(51, 102, 255, 0.5);
+        }
+
+        .gen-mini-btn:active {
+            transform: translateY(0);
+        }
+
+        .gen-mini-btn:focus-visible {
+            outline: 2px solid var(--text-light);
+            outline-offset: 2px;
+        }
+
+        .field-hint {
+            margin: 6px 0 0;
+            font-size: 0.74rem;
+            line-height: 1.45;
+            color: var(--text-subtle);
+        }
+
+        #statusMessageVehicle {
+            text-align: center;
+            margin: 2px 0 12px;
+            min-height: 16px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text-subtle);
+        }
+
     </style>
 </head>
 <body>
@@ -451,6 +519,120 @@
                     <label for="prawo_ograniczenia">Ograniczenia (kody, np. 01.01, 02.01):</label>
                     <input type="text" id="prawo_ograniczenia" name="prawo_ograniczenia" placeholder="01.01, 02.01" maxlength="60">
                 </div>
+
+                <div class="divider"></div>
+            </div>
+
+            <!-- MOJE POJAZDY (szczegóły pojazdu) – sekcja opcjonalna; puste pola = wartości demo -->
+            <div class="licence-block vehicle-block" id="vehicleBlock">
+                <h2 class="licence-title">Moje pojazdy (szczegóły pojazdu)</h2>
+                <p class="licence-note">Dane widoczne na stronie „Moje pojazdy → Szczegóły pojazdu”. Wszystkie pola są opcjonalne – puste zostaną uzupełnione wartościami demonstracyjnymi. Przycisk „Wypełnij Daty Automatycznie” uzupełnia również te pola (w tym VIN i numer polisy), a daty polisy i badania technicznego są z sobą zgodne.</p>
+
+                <div class="form-group">
+                    <label for="veh_marka">Marka:</label>
+                    <input type="text" id="veh_marka" name="veh_marka" placeholder="BMW" maxlength="30">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_model">Model:</label>
+                    <input type="text" id="veh_model" name="veh_model" placeholder="E46" maxlength="30">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_rodzaj">Rodzaj pojazdu:</label>
+                    <input type="text" id="veh_rodzaj" name="veh_rodzaj" placeholder="Samochód osobowy" maxlength="40">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_rejestracja">Numer rejestracyjny:</label>
+                    <input type="text" id="veh_rejestracja" name="veh_rejestracja" placeholder="KBR4520C" maxlength="12" autocapitalize="characters">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_vin">Numer VIN:</label>
+                    <div class="input-with-btn">
+                        <input type="text" id="veh_vin" name="veh_vin" placeholder="17 znaków (bez I, O, Q)" maxlength="17" autocapitalize="characters" autocomplete="off" spellcheck="false">
+                        <button type="button" class="gen-mini-btn" id="generateVinButton">Generuj VIN</button>
+                    </div>
+                    <p class="field-hint">Generator tworzy 17-znakowy VIN: początek zależy od marki, 10. znak od roku produkcji, a 9. znak to wyliczana automatycznie cyfra kontrolna. Puste pole = numer demonstracyjny z ekranu referencyjnego.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_rok">Rok produkcji:</label>
+                    <input type="text" id="veh_rok" name="veh_rok" placeholder="2001" maxlength="4" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_pojemnosc">Pojemność silnika (cm³):</label>
+                    <input type="text" id="veh_pojemnosc" name="veh_pojemnosc" placeholder="1995" maxlength="5" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_moc">Moc silnika (KM):</label>
+                    <input type="text" id="veh_moc" name="veh_moc" placeholder="150" maxlength="4" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_miejsca">Liczba miejsc:</label>
+                    <input type="text" id="veh_miejsca" name="veh_miejsca" placeholder="5" maxlength="2" inputmode="numeric">
+                </div>
+
+                <h3 class="vehicle-subtitle">Polisa OC</h3>
+
+                <div class="form-group">
+                    <label for="veh_oc_do">Ważna do (DD.MM.RRRR):</label>
+                    <input type="text" id="veh_oc_do" name="veh_oc_do" placeholder="25.06.2024" maxlength="10" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_oc_tu">Towarzystwo ubezpieczeniowe:</label>
+                    <input type="text" id="veh_oc_tu" name="veh_oc_tu" placeholder="Ubezpieczenia Demo S.A." maxlength="80">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_oc_numer">Numer polisy:</label>
+                    <div class="input-with-btn">
+                        <input type="text" id="veh_oc_numer" name="veh_oc_numer" placeholder="OC 1290045872" maxlength="24" autocomplete="off">
+                        <button type="button" class="gen-mini-btn" id="generatePolicyButton">Generuj numer polisy</button>
+                    </div>
+                    <p class="field-hint">Format jak na ekranie: „OC ” + 10 cyfr.</p>
+                </div>
+
+                <h3 class="vehicle-subtitle">Badanie techniczne</h3>
+
+                <div class="form-group">
+                    <label for="veh_bt_data">Data badania (DD.MM.RRRR):</label>
+                    <input type="text" id="veh_bt_data" name="veh_bt_data" placeholder="25.06.2023" maxlength="10" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_bt_do">Ważne do (DD.MM.RRRR):</label>
+                    <input type="text" id="veh_bt_do" name="veh_bt_do" placeholder="25.06.2024" maxlength="10" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_bt_numer">Numer zaświadczenia:</label>
+                    <input type="text" id="veh_bt_numer" name="veh_bt_numer" placeholder="0042187/2023" maxlength="24">
+                </div>
+
+                <h3 class="vehicle-subtitle">Dowód rejestracyjny</h3>
+
+                <div class="form-group">
+                    <label for="veh_dr_seria">Seria i numer:</label>
+                    <input type="text" id="veh_dr_seria" name="veh_dr_seria" placeholder="AB 123456" maxlength="20">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_dr_data">Data wydania (DD.MM.RRRR):</label>
+                    <input type="text" id="veh_dr_data" name="veh_dr_data" placeholder="25.06.2013" maxlength="10" inputmode="numeric">
+                </div>
+
+                <div class="form-group">
+                    <label for="veh_dr_organ">Organ wydający:</label>
+                    <input type="text" id="veh_dr_organ" name="veh_dr_organ" placeholder="Prezydent m.st. Warszawy" maxlength="80">
+                </div>
+
+                <div id="statusMessageVehicle" role="status" aria-live="polite"></div>
 
                 <div class="divider"></div>
             </div>
@@ -667,6 +849,29 @@
     var licOrganInput = document.getElementById('prawo_organ');
     var licRestrictionsInput = document.getElementById('prawo_ograniczenia');
 
+    // Pola sekcji "Moje pojazdy (szczegóły pojazdu)"
+    var vehMarkaInput = document.getElementById('veh_marka');
+    var vehModelInput = document.getElementById('veh_model');
+    var vehRodzajInput = document.getElementById('veh_rodzaj');
+    var vehRejestracjaInput = document.getElementById('veh_rejestracja');
+    var vehVinInput = document.getElementById('veh_vin');
+    var vehRokInput = document.getElementById('veh_rok');
+    var vehPojemnoscInput = document.getElementById('veh_pojemnosc');
+    var vehMocInput = document.getElementById('veh_moc');
+    var vehMiejscaInput = document.getElementById('veh_miejsca');
+    var vehOcDoInput = document.getElementById('veh_oc_do');
+    var vehOcTuInput = document.getElementById('veh_oc_tu');
+    var vehOcNumerInput = document.getElementById('veh_oc_numer');
+    var vehBtDataInput = document.getElementById('veh_bt_data');
+    var vehBtDoInput = document.getElementById('veh_bt_do');
+    var vehBtNumerInput = document.getElementById('veh_bt_numer');
+    var vehDrSeriaInput = document.getElementById('veh_dr_seria');
+    var vehDrDataInput = document.getElementById('veh_dr_data');
+    var vehDrOrganInput = document.getElementById('veh_dr_organ');
+    var generateVinButton = document.getElementById('generateVinButton');
+    var generatePolicyButton = document.getElementById('generatePolicyButton');
+    var statusMessageVehicle = document.getElementById('statusMessageVehicle');
+
     var manualDateFields = [issueDateInput, expiryDateInput, homeDateInput];
     var selectedFileDataUrl = '';
 
@@ -723,6 +928,123 @@
         var out = '';
         for (var i = 0; i < count; i++) out += Math.floor(Math.random() * 10);
         return out;
+    }
+
+    // =========================================================
+    // GENERATORY DANYCH POJAZDU (VIN, numer polisy)
+    // =========================================================
+
+    // Znaki dozwolone w VIN: cyfry i wielkie litery bez I, O, Q
+    var VIN_CHARS = '0123456789ABCDEFGHJKLMNPRSTUVWXYZ';
+    // Wartości liter wg ISO 3779 (potrzebne do wyliczenia cyfry kontrolnej)
+    var VIN_VALUES = {
+        A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8,
+        J: 1, K: 2, L: 3, M: 4, N: 5, P: 7, R: 9,
+        S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9
+    };
+    var VIN_WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
+    // Kody roku produkcji: 1980–2000 → A–Y, 2001–2009 → 1–9, 2010–2030 → A–9 (cykl 30-letni)
+    var VIN_YEAR_CODES = 'ABCDEFGHJKLMNPRSTVWXY123456789';
+    // WMI (pierwsze 3 znaki VIN) dopasowane do marki – dzięki temu VIN zgadza się z „Dane pojazdu”
+    var VIN_WMI_BY_MAKE = {
+        'BMW': 'WBA', 'AUDI': 'WAU', 'VOLKSWAGEN': 'WVW', 'VW': 'WVW',
+        'MERCEDES': 'WDB', 'MERCEDES-BENZ': 'WDB', 'OPEL': 'W0L', 'FORD': 'WF0',
+        'TOYOTA': 'JTD', 'HONDA': 'JHM', 'RENAULT': 'VF1', 'FIAT': 'ZFA',
+        'SKODA': 'TMB', 'VOLVO': 'YV1', 'PEUGEOT': 'VF3', 'NISSAN': 'SJN',
+        'HYUNDAI': 'KMH', 'KIA': 'U5Y', 'SEAT': 'VSS', 'CITROEN': 'VF7',
+        'MAZDA': 'JMZ', 'SUZUKI': 'TSM', 'DACIA': 'UU1', 'TESLA': '5YJ'
+    };
+
+    function randomFromChars(chars, count) {
+        var out = '';
+        for (var i = 0; i < count; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+        return out;
+    }
+
+    // Cyfra kontrolna VIN (9. pozycja) wg algorytmu ISO 3779 / NHTSA
+    function computeVinCheckDigit(vin) {
+        var sum = 0;
+        for (var i = 0; i < 17; i++) {
+            if (i === 8) continue; // pozycja cyfry kontrolnej
+            var ch = vin.charAt(i);
+            var value = /[0-9]/.test(ch) ? parseInt(ch, 10) : (VIN_VALUES[ch] || 0);
+            sum += value * VIN_WEIGHTS[i];
+        }
+        var remainder = sum % 11;
+        return remainder === 10 ? 'X' : String(remainder);
+    }
+
+    function vinYearCode(year) {
+        if (!year || year < 1980) year = 2001;
+        var offset = ((year - 1980) % 30 + 30) % 30;
+        return VIN_YEAR_CODES.charAt(offset);
+    }
+
+    // Generuje poprawny 17-znakowy VIN z cyfrą kontrolną.
+    // WMI zależy od marki, 10. znak od roku produkcji – VIN pasuje do reszty danych pojazdu.
+    function generateVin() {
+        var marka = String(vehMarkaInput && vehMarkaInput.value || '').trim().toUpperCase();
+        var year = parseInt(String(vehRokInput && vehRokInput.value || '').trim(), 10);
+        if (!year || year < 1980 || year > 2039) year = 2001;
+
+        var wmi = VIN_WMI_BY_MAKE[marka] || 'WBA';
+        var body = wmi + randomFromChars(VIN_CHARS, 5); // WMI + 5 znaków opisowych (VDS)
+        var plant = randomFromChars(VIN_CHARS, 1);      // kod fabryki
+        var serial = randomFromChars('0123456789', 6);
+        while (serial === '000000') serial = randomFromChars('0123456789', 6);
+
+        var vin = body + '0' + vinYearCode(year) + plant + serial; // 9. znak tymczasowo "0"
+        return vin.substring(0, 8) + computeVinCheckDigit(vin) + vin.substring(9);
+    }
+
+    // Numer polisy OC w formacie jak na ekranie: "OC " + 10 cyfr
+    function generatePolicyNumber() {
+        return 'OC ' + randomDigits(10);
+    }
+
+    if (generateVinButton) {
+        generateVinButton.addEventListener('click', function () {
+            if (!vehVinInput) return;
+            vehVinInput.value = generateVin();
+            setStatus(statusMessageVehicle, 'Wygenerowano numer VIN ✅', 'var(--success-green)');
+        });
+    }
+
+    if (generatePolicyButton) {
+        generatePolicyButton.addEventListener('click', function () {
+            if (!vehOcNumerInput) return;
+            vehOcNumerInput.value = generatePolicyNumber();
+            setStatus(statusMessageVehicle, 'Wygenerowano numer polisy ✅', 'var(--success-green)');
+        });
+    }
+
+    if (vehVinInput) {
+        vehVinInput.addEventListener('blur', function () {
+            var raw = vehVinInput.value.trim().toUpperCase();
+            if (raw) vehVinInput.value = raw;
+        });
+    }
+
+    // Walidacja i normalizacja opcjonalnego pola liczbowego pojazdu
+    // (akceptuje też wartość z jednostką, np. "1995 cm³" lub "150 KM").
+    function normalizeVehicleInt(input, label, min, max) {
+        if (!input) return true;
+        var raw = String(input.value || '').trim();
+        if (!raw) return true;
+        raw = raw.replace(/\s*(cm³|cm3|km)\s*$/i, '').trim();
+        if (!/^\d+$/.test(raw)) {
+            setStatus(statusMessage, 'BŁĄD: Pole ' + label + ' musi być liczbą całkowitą!', 'var(--error-red)');
+            input.focus();
+            return false;
+        }
+        var num = parseInt(raw, 10);
+        if (num < min || num > max) {
+            setStatus(statusMessage, 'BŁĄD: Pole ' + label + ' musi być liczbą z zakresu ' + min + '–' + max + '!', 'var(--error-red)');
+            input.focus();
+            return false;
+        }
+        input.value = String(num);
+        return true;
     }
 
     // =========================================================
@@ -799,6 +1121,41 @@
         fillIfEmpty(licOrganInput, 'Starostwo Powiatowe w Lublinie');
         fillIfEmpty(licRestrictionsInput, '01.01, 02.01');
         if (licStatusSelect && !licStatusSelect.value) licStatusSelect.value = 'Wydany';
+
+        // --- 5. Moje pojazdy (szczegóły pojazdu) – tylko puste pola ---
+        // Daty: badanie techniczne wykonane dziś (ważne rok) i polisa OC ważna rok –
+        // dzięki temu wpisy w karcie, w „Polisie OC” i w „Badaniu technicznym” są spójne.
+        var nextYear = new Date(today.getTime());
+        nextYear.setFullYear(nextYear.getFullYear() + 1);
+        var todayStr = formatDateForDisplay(today);
+        var nextYearStr = formatDateForDisplay(nextYear);
+
+        fillIfEmpty(vehMarkaInput, 'BMW');
+        fillIfEmpty(vehModelInput, 'E46');
+        fillIfEmpty(vehRodzajInput, 'Samochód osobowy');
+        fillIfEmpty(vehRejestracjaInput, 'KBR4520C');
+        fillIfEmpty(vehRokInput, '2001');
+        fillIfEmpty(vehPojemnoscInput, '1995');
+        fillIfEmpty(vehMocInput, '150');
+        fillIfEmpty(vehMiejscaInput, '5');
+        if (vehVinInput && !String(vehVinInput.value || '').trim()) vehVinInput.value = generateVin();
+        fillIfEmpty(vehOcDoInput, nextYearStr);
+        fillIfEmpty(vehOcTuInput, 'Ubezpieczenia Demo S.A.');
+        fillIfEmpty(vehOcNumerInput, generatePolicyNumber());
+        fillIfEmpty(vehBtDataInput, todayStr);
+        // Ważność badania liczona od daty badania (jeśli już wpisana), inaczej rok od dziś
+        var btBaseParsed = vehBtDataInput ? parsePlDate(String(vehBtDataInput.value || '').trim()) : null;
+        var btUntilStr = nextYearStr;
+        if (btBaseParsed) {
+            var btBaseDate = new Date(btBaseParsed.getFullYear(), btBaseParsed.getMonth(), btBaseParsed.getDate());
+            btBaseDate.setFullYear(btBaseDate.getFullYear() + 1);
+            btUntilStr = formatDateForDisplay(btBaseDate);
+        }
+        fillIfEmpty(vehBtDoInput, btUntilStr);
+        fillIfEmpty(vehBtNumerInput, '00' + randomDigits(5) + '/' + today.getFullYear());
+        fillIfEmpty(vehDrSeriaInput, 'AB 123456');
+        fillIfEmpty(vehDrDataInput, '25.06.2013');
+        fillIfEmpty(vehDrOrganInput, 'Prezydent m.st. Warszawy');
 
         setStatus(statusMessageAutofill, 'Daty i numery zostały wygenerowane pomyślnie! ✅', 'var(--success-green)');
     });
@@ -978,6 +1335,57 @@
             licExpiryInput.focus();
             return;
         }
+
+        // 3c. Moje pojazdy: pola opcjonalne, ale wypełnione muszą być poprawne
+        var vehicleDateFields = [
+            { input: vehOcDoInput, label: 'VEH_OC_DO', desc: 'datą ważności polisy OC (DD.MM.RRRR)' },
+            { input: vehBtDataInput, label: 'VEH_BT_DATA', desc: 'datą badania technicznego (DD.MM.RRRR)' },
+            { input: vehBtDoInput, label: 'VEH_BT_DO', desc: 'datą ważności badania technicznego (DD.MM.RRRR)' },
+            { input: vehDrDataInput, label: 'VEH_DR_DATA', desc: 'datą wydania dowodu rejestracyjnego (DD.MM.RRRR)' }
+        ];
+        for (var vd = 0; vd < vehicleDateFields.length; vd++) {
+            var vf = vehicleDateFields[vd];
+            if (!vf.input) continue;
+            var vRaw = vf.input.value.trim();
+            if (!vRaw) continue;
+            var vParsed = parsePlDate(vRaw);
+            if (!vParsed) {
+                setStatus(statusMessage, 'BŁĄD: Pole ' + vf.label + ' musi być poprawną ' + vf.desc + '!', 'var(--error-red)');
+                vf.input.focus();
+                return;
+            }
+            vf.input.value = formatDateForDisplay(vParsed);
+        }
+
+        // Spójność: ważność badania technicznego musi być późniejsza niż data samego badania
+        var vehBtDateParsed = vehBtDataInput && vehBtDataInput.value.trim() ? parsePlDate(vehBtDataInput.value.trim()) : null;
+        var vehBtUntilParsed = vehBtDoInput && vehBtDoInput.value.trim() ? parsePlDate(vehBtDoInput.value.trim()) : null;
+        if (vehBtDateParsed && vehBtUntilParsed && vehBtUntilParsed <= vehBtDateParsed) {
+            setStatus(statusMessage, 'BŁĄD: Data ważności badania technicznego (VEH_BT_DO) musi być późniejsza niż data badania (VEH_BT_DATA)!', 'var(--error-red)');
+            vehBtDoInput.focus();
+            return;
+        }
+
+        // Numer VIN: 17 znaków (cyfry i wielkie litery bez I, O, Q)
+        if (vehVinInput) {
+            var vinRaw = vehVinInput.value.trim().toUpperCase();
+            if (vinRaw && !/^[A-HJ-NPR-Z0-9]{17}$/.test(vinRaw)) {
+                setStatus(statusMessage, 'BŁĄD: Numer VIN musi mieć 17 znaków (cyfry i wielkie litery bez I, O, Q)!', 'var(--error-red)');
+                vehVinInput.focus();
+                return;
+            }
+            vehVinInput.value = vinRaw;
+        }
+
+        // Marka i numer rejestracyjny wielkimi literami (jak na ekranie)
+        if (vehMarkaInput) vehMarkaInput.value = vehMarkaInput.value.replace(/\s+/g, ' ').trim().toUpperCase();
+        if (vehRejestracjaInput) vehRejestracjaInput.value = vehRejestracjaInput.value.replace(/\s+/g, ' ').trim().toUpperCase();
+
+        // Pola liczbowe pojazdu (opcjonalne; można wpisać liczbę lub liczbę z jednostką)
+        if (!normalizeVehicleInt(vehRokInput, 'VEH_ROK', 1900, new Date().getFullYear() + 1)) return;
+        if (!normalizeVehicleInt(vehPojemnoscInput, 'VEH_POJEMNOSC', 1, 20000)) return;
+        if (!normalizeVehicleInt(vehMocInput, 'VEH_MOC', 1, 2000)) return;
+        if (!normalizeVehicleInt(vehMiejscaInput, 'VEH_MIEJSCA', 1, 100)) return;
 
         // 4. Zdjęcie
         if (!fileInput.files || fileInput.files.length === 0 || !selectedFileDataUrl) {

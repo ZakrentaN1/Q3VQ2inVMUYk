@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <title>mObywatel – Moje pojazdy (demo)</title>
+    <meta charset="UTF-8">
+    <script src="assets/auth.js"></script>
+    <link rel="stylesheet" href="assets/main.css">
+    <link rel="stylesheet" href="assets/card.css?v=1.5">
+    <link rel="stylesheet" href="assets/vehicle.css?v=1.0">
+    <link rel="icon" type="image/x-icon" href="assets/img/U7TRg0V.png">
+    <link rel="apple-touch-icon" href="assets/img/U7TRg0V.png">
+    <link rel="shortcut icon" href="assets/img/U7TRg0V.png">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#121212">
+</head>
+<body class="vehicle_page">
+
+    <!-- Nagłówek – ten sam układ i rozmiary co w mDowodzie (card.html) -->
+    <div class="top_grid">
+        <div class="action_grid veh_back" onclick="sendTo('home')" role="button" tabindex="0" aria-label="Wróć do listy dokumentów">
+            <img src="assets/img/aXIO2NG.png" class="back_img" alt="">
+            <p class="back_text">Wróć</p>
+        </div>
+        <p class="title_text veh_title">Szczegóły pojazdu</p>
+        <img src="assets/img/VHNv1TC.png" class="help_img" alt="Pomoc" role="button" tabindex="0"
+             data-demo="Pomoc jest niedostępna w wersji demonstracyjnej.">
+    </div>
+
+    <div class="bottom_bar">
+        <div class="bottom_bar_grid">
+            <div class="bottom_element_grid" send="home">
+                <div class="bottom_element_image home_open home"></div>
+                <p class="bottom_element_text open">Dokumenty</p>
+            </div>
+            <div class="bottom_element_grid" send="services">
+                <div class="bottom_element_image services"></div>
+                <p class="bottom_element_text">Usługi</p>
+            </div>
+            <div class="bottom_element_grid" send="qr">
+                <div class="bottom_element_image qr"></div>
+                <p class="bottom_element_text">Kod QR</p>
+            </div>
+            <div class="bottom_element_grid" send="more">
+                <div class="bottom_element_image more"></div>
+                <p class="bottom_element_text">Więcej</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data i godzina (aktualizowane co sekundę) -->
+    <p class="time_text" id="time"></p>
+
+    <!-- Karta pojazdu -->
+    <section class="bottom_holder veh_card" aria-labelledby="vehName">
+        <div class="veh_head">
+            <div class="veh_head_text">
+                <h1 class="veh_name" id="vehName">BMW E46</h1>
+                <p class="veh_type" id="vehType">Samochód osobowy</p>
+            </div>
+            <img class="veh_car" src="assets/img/pojazd-bmw-e46.svg" alt="BMW E46 – ilustracja pojazdu" width="128" height="65">
+        </div>
+
+        <ul class="veh_status_list">
+            <li class="veh_status">
+                <svg class="veh_check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" stroke="#17bf2d" stroke-width="1.8"/>
+                    <path d="M7.6 12.4l2.9 2.9 5.9-6.2" stroke="#17bf2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="veh_status_text">
+                    <p class="veh_status_name">Polisa OC</p>
+                    <p class="veh_status_desc">Ważna do: <span id="vehOcUntil">25.06.2024</span></p>
+                </div>
+            </li>
+            <li class="veh_status">
+                <svg class="veh_check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" stroke="#17bf2d" stroke-width="1.8"/>
+                    <path d="M7.6 12.4l2.9 2.9 5.9-6.2" stroke="#17bf2d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="veh_status_text">
+                    <p class="veh_status_name">Badanie techniczne</p>
+                    <p class="veh_status_desc">Ważne do: <span id="vehInspectionUntil">25.06.2024</span></p>
+                </div>
+            </li>
+        </ul>
+
+        <div class="veh_ids">
+            <div class="veh_id">
+                <div class="veh_id_head">
+                    <p class="veh_id_label">Numer VIN</p>
+                    <button type="button" class="veh_copy" data-copy-target="vehVin" aria-label="Kopiuj numer VIN">Kopiuj</button>
+                </div>
+                <p class="veh_id_value veh_vin" id="vehVin">0123456789123456789</p>
+            </div>
+            <div class="veh_id">
+                <div class="veh_id_head">
+                    <p class="veh_id_label">Numer rejestracyjny</p>
+                    <button type="button" class="veh_copy" data-copy-target="vehReg" aria-label="Kopiuj numer rejestracyjny">Kopiuj</button>
+                </div>
+                <p class="veh_id_value" id="vehReg">KBR4520C</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skróty (te same rozmiary i układ co w mDowodzie) -->
+    <div class="top-buttons veh_shortcuts">
+        <button type="button" class="veh_shortcut" data-demo="Historia pojazdu – funkcja niedostępna w wersji demonstracyjnej.">
+            <div class="icon-circle">
+                <img src="assets/img/ikona-historia-pojazdu.svg" alt="">
+            </div>
+            <span class="veh_shortcut_label">Historia <br>pojazdu</span>
+        </button>
+
+        <button type="button" class="veh_shortcut" data-demo="Punkty karne – funkcja niedostępna w wersji demonstracyjnej.">
+            <div class="icon-circle">
+                <img src="assets/img/ikona-punkty-karne.svg" alt="">
+            </div>
+            <span class="veh_shortcut_label">Punkty <br>karne</span>
+        </button>
+
+        <button type="button" class="veh_shortcut" data-demo="Mandaty – funkcja niedostępna w wersji demonstracyjnej.">
+            <div class="icon-circle">
+                <img src="assets/img/ikona-mandaty.svg" alt="">
+            </div>
+            <span class="veh_shortcut_label">Mandaty</span>
+        </button>
+    </div>
+
+    <!-- Ostatnia aktualizacja + Aktualizuj (ten sam mechanizm co w mDowodzie) -->
+    <div class="bottom_holder veh_update">
+        <div class="bottom_update">
+            <div class="bottom_update_grid">
+                <p class="bottom_update_text" style="margin-left: 0px;">Ostatnia aktualizacja</p>
+                <p class="bottom_update_value" style="margin-left: 0px;"></p>
+            </div>
+            <button type="button" class="main_button update">Aktualizuj</button>
+        </div>
+    </div>
+
+    <!-- Rozwijane sekcje (jak „Twoje dodatkowe dane” w mDowodzie i kategorie w mPrawie jazdy) -->
+    <div class="veh_sections" id="vehSections">
+        <div class="bottom_holder info_holder veh_acc">
+            <button type="button" class="bottom_grid veh_acc_head" id="vehAccHead1" aria-expanded="false" aria-controls="vehAccBody1">
+                <span class="bottom_text veh_acc_title">Badanie techniczne</span>
+            </button>
+            <img class="action_arrow" src="assets/img/lTxuUMF.png" alt="" aria-hidden="true">
+            <div class="additional_holder veh_acc_body" id="vehAccBody1" role="region" aria-labelledby="vehAccHead1" hidden>
+                <div class="additional_grid">
+                    <p class="additional_title">Ważne do</p>
+                    <p class="additional_subtitle" id="vehBtUntil">25.06.2024</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Data badania</p>
+                    <p class="additional_subtitle" id="vehBtDate">25.06.2023</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Numer zaświadczenia</p>
+                    <p class="additional_subtitle" id="vehBtNumber">0042187/2023</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom_holder info_holder veh_acc">
+            <button type="button" class="bottom_grid veh_acc_head" id="vehAccHead2" aria-expanded="false" aria-controls="vehAccBody2">
+                <span class="bottom_text veh_acc_title">Polisa OC</span>
+            </button>
+            <img class="action_arrow" src="assets/img/lTxuUMF.png" alt="" aria-hidden="true">
+            <div class="additional_holder veh_acc_body" id="vehAccBody2" role="region" aria-labelledby="vehAccHead2" hidden>
+                <div class="additional_grid">
+                    <p class="additional_title">Ważna do</p>
+                    <p class="additional_subtitle" id="vehOcValidUntil">25.06.2024</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Towarzystwo ubezpieczeniowe</p>
+                    <p class="additional_subtitle" id="vehOcInsurer">Ubezpieczenia Demo S.A.</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Numer polisy</p>
+                    <p class="additional_subtitle" id="vehOcNumber">OC 1290045872</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom_holder info_holder veh_acc">
+            <button type="button" class="bottom_grid veh_acc_head" id="vehAccHead3" aria-expanded="false" aria-controls="vehAccBody3">
+                <span class="bottom_text veh_acc_title">Pozwolenie czasowe</span>
+            </button>
+            <img class="action_arrow" src="assets/img/lTxuUMF.png" alt="" aria-hidden="true">
+            <div class="additional_holder veh_acc_body" id="vehAccBody3" role="region" aria-labelledby="vehAccHead3" hidden>
+                <div class="additional_grid">
+                    <p class="additional_title">Status</p>
+                    <p class="additional_subtitle veh_acc_note">Brak aktywnego pozwolenia czasowego.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom_holder info_holder veh_acc">
+            <button type="button" class="bottom_grid veh_acc_head" id="vehAccHead4" aria-expanded="false" aria-controls="vehAccBody4">
+                <span class="bottom_text veh_acc_title">Dowód rejestracyjny</span>
+            </button>
+            <img class="action_arrow" src="assets/img/lTxuUMF.png" alt="" aria-hidden="true">
+            <div class="additional_holder veh_acc_body" id="vehAccBody4" role="region" aria-labelledby="vehAccHead4" hidden>
+                <div class="additional_grid">
+                    <p class="additional_title">Seria i numer</p>
+                    <p class="additional_subtitle" id="vehDrSeries">AB 123456</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Data wydania</p>
+                    <p class="additional_subtitle" id="vehDrIssue">25.06.2013</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Organ wydający</p>
+                    <p class="additional_subtitle" id="vehDrOrgan">Prezydent m.st. Warszawy</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom_holder info_holder veh_acc">
+            <button type="button" class="bottom_grid veh_acc_head" id="vehAccHead5" aria-expanded="false" aria-controls="vehAccBody5">
+                <span class="bottom_text veh_acc_title">Dane pojazdu</span>
+            </button>
+            <img class="action_arrow" src="assets/img/lTxuUMF.png" alt="" aria-hidden="true">
+            <div class="additional_holder veh_acc_body" id="vehAccBody5" role="region" aria-labelledby="vehAccHead5" hidden>
+                <div class="additional_grid">
+                    <p class="additional_title">Marka</p>
+                    <p class="additional_subtitle" id="vehMake">BMW</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Model</p>
+                    <p class="additional_subtitle" id="vehModel">E46</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Rodzaj</p>
+                    <p class="additional_subtitle" id="vehBodyType">Samochód osobowy</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Rok produkcji</p>
+                    <p class="additional_subtitle" id="vehYear">2001</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Pojemność silnika</p>
+                    <p class="additional_subtitle" id="vehEngineCap">1995 cm³</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Moc silnika</p>
+                    <p class="additional_subtitle" id="vehPower">150 KM</p>
+                </div>
+                <div class="additional_grid">
+                    <p class="additional_title">Liczba miejsc</p>
+                    <p class="additional_subtitle" id="vehSeats">5</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Informacje (ciemnoniebieskie boxy w stylu mObywatela) -->
+    <div class="bottom_holder veh_info">
+        <span class="veh_info_icon" aria-hidden="true">i</span>
+        <p class="veh_info_text">Moje pojazdy nie są elektroniczną wersją dowodu rejestracyjnego i go nie zastępują.</p>
+    </div>
+
+    <div class="bottom_holder veh_info veh_info_help">
+        <span class="veh_info_icon" aria-hidden="true">i</span>
+        <div class="veh_info_body">
+            <p class="veh_info_title">Widzisz błędne dane?</p>
+            <p class="veh_info_text">Użyj przycisku Aktualizuj, aby pobrać nowe dane z Centralnej Ewidencji Pojazdów.</p>
+            <p class="veh_info_text">Niektóre informacje, na przykład o polisie OC, mogą pojawić się w systemie z kilkudniowym, a czasem kilkutygodniowym opóźnieniem.</p>
+            <p class="veh_info_text">Możesz zgłosić problem pod adresem mpojazd-pomoc@coi.gov.pl.</p>
+            <button type="button" class="veh_info_link" data-demo="Napisz e-mail – funkcja niedostępna w wersji demonstracyjnej.">Napisz e-mail</button>
+        </div>
+    </div>
+
+    <div class="veh_spacer" aria-hidden="true"></div>
+
+    <script src="assets/bar.js?v=1.2"></script>
+    <script src="assets/vehicle.js?v=1.1"></script>
+    <script src="assets/manifest.js"></script>
+</body>
+</html>

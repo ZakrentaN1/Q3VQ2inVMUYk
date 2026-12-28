@@ -81,9 +81,9 @@ html, body {
    dzięki czemu w miejscach łączenia nie prześwituje tło strony. */
 .stack {
   position: relative;
-  width: 98%;
+  width: 95%;
+  margin: clamp(8px, 2.6vw, 14px) auto 0;
   aspect-ratio: 350 / 386;
-  margin-top: clamp(8px, 2.6vw, 14px);
   border-radius: 17px;
   overflow: hidden;
 }
@@ -128,11 +128,24 @@ html, body {
 }
 
 .card_pojazdy {
+  position: relative;
+  overflow: hidden;
   top: 31.6%;
-  height: 68.4%;
+  height: 51%; /* dopasuj 34%–48% pod oko */
   z-index: 4;
   border-radius: 17px;
-  background-image: linear-gradient(100deg, #dc621b 0%, #e27b2a 48%, #e4a13f 100%);
+  background-image: url("img/mojepojazdy.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card_pojazdy .card_head {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  align-items: flex-start;
+  padding-top: 31px;
 }
 
 .card_head {
@@ -146,6 +159,8 @@ html, body {
 }
 
 .card_pojazdy .card_head {
+  position: relative;
+  z-index: 1;
   height: 23.1%;
 }
 

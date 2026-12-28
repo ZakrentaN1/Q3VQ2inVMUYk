@@ -13,6 +13,7 @@ var ROUTES = {
     gen: 'gen.html',
     card: 'card.html',
     license: 'license.html',
+    vehicle: 'vehicle.html',
 };
 
 function sendTo(key) {
@@ -28,8 +29,6 @@ function sendTo(key) {
 function logout() {
     try {
         localStorage.removeItem('demoAuth');
-        localStorage.removeItem('demoProfile');
-        localStorage.removeItem('demoPhoto');
     } catch (e) { /* ignorujemy */ }
     location.href = 'id.html';
 }

@@ -169,7 +169,7 @@ body .bottom_bar{
     z-index: 0;
     width: 95%;
     height: auto;
-    aspect-ratio: 1529 / 2034; /*1529x2034, 860x640*/
+    aspect-ratio: 1529 / 1380; /*1529x2034, 860x640*/
     object-fit: cover;
     background: linear-gradient(135deg, #f3f7fc, #b7d1ee);
     margin-left: auto;

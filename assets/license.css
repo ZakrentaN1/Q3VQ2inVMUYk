@@ -6,6 +6,17 @@
    żeby skala i wygląd były identyczne jak w mDowodzie.
    ========================================================================== */
 
+/* Roboto (zmienny, wagowy 100–900) pobrany lokalnie – czcionka napisów
+   „Kategoria A” / „Kategoria B” jak w oryginalnym interfejsie mObywatela.
+   Działa też w pełni offline (nie zależy od @import z Google Fonts w main.css). */
+@font-face {
+    font-family: "Roboto";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/roboto-latin.woff2") format("woff2");
+}
+
 [hidden] {
     display: none !important;
 }
@@ -154,6 +165,9 @@
 
 .lic_acc_head .lic_acc_title {
     color: var(--font);
+    /* Jak „Kategoria A” / „Kategoria B” na ekranie referencyjnym: Roboto Medium */
+    font-family: "Roboto", "Segoe UI", Arial, sans-serif;
+    font-weight: 500;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
