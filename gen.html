@@ -629,7 +629,7 @@
 
                 <div class="form-group">
                     <label for="veh_dr_organ">Organ wydający:</label>
-                    <input type="text" id="veh_dr_organ" name="veh_dr_organ" placeholder="Prezydent m.st. Warszawy" maxlength="80">
+                    <input type="text" id="veh_dr_organ" name="veh_dr_organ" placeholder="Prezydent m.st. Brzesko" maxlength="80">
                 </div>
 
                 <div id="statusMessageVehicle" role="status" aria-live="polite"></div>
@@ -1155,7 +1155,7 @@
         fillIfEmpty(vehBtNumerInput, '00' + randomDigits(5) + '/' + today.getFullYear());
         fillIfEmpty(vehDrSeriaInput, 'BCK 583912');
         fillIfEmpty(vehDrDataInput, '25.06.2013');
-        fillIfEmpty(vehDrOrganInput, 'Prezydent m.st. Warszawy');
+        fillIfEmpty(vehDrOrganInput, 'Prezydent m.st. Brzesko');
 
         setStatus(statusMessageAutofill, 'Daty i numery zostały wygenerowane pomyślnie! ✅', 'var(--success-green)');
     });
